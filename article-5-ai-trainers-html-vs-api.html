@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИИ-тренажёры без «нейрослопа»: 2 архитектуры (HTML за 0 токенов vs API) и 4 документа до кода | Бюро «МЕТОДИКО»</title>
+  <meta name="description" content="Инженерно-методологический стандарт разработки диалоговых ИИ-тренажёров для бизнеса, вузов и EdTech: сравнение автономных HTML-симуляторов (0 токенов на ученика) и API-ботов, 4 обязательных документа до написания кода и стоп-фильтр из 7 вопросов.">
+  <meta name="keywords" content="ИИ-тренажер для отдела продаж, разработка диалогового симулятора Казахстан, HTML5 SCORM тренажер, нейрослоп в обучении, методическая матрица ИКР, ТОО Метод и Ко, Бюро стандартов МЕТОДИКО, Наталья Коденцева">
+  <link rel="canonical" href="https://metodico-kz.netlify.app/article-5-ai-trainers-html-vs-api.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "ИИ-тренажёры без «нейрослопа»: 2 архитектуры (HTML за 0 токенов vs API), 4 документа до кода и стоп-фильтр",
+        "description": "Почему один промт рождает иллюзию обучения и как Бюро стандартов «МЕТОДИКО» проектирует воспроизводимые диалоговые тренажёры для B2B и вузов.",
+        "author": {
+          "@type": "Person",
+          "name": "Наталья Коденцева",
+          "jobTitle": "Магистр педагогики, Главный методолог Бюро стандартов «МЕТОДИКО» (24 года стажа в образовательной деятельности (ВВУЗы, КазНУ), более 300 программ)"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ТОО «Метод и Ко» (Бюро стандартов «МЕТОДИКО»)",
+          "url": "https://metodico-kz.netlify.app/"
+        },
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "mainEntityOfPage": "https://metodico-kz.netlify.app/article-5-ai-trainers-html-vs-api.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Чем автономный HTML-тренажёр Класса А отличается от диалогового тренажёра на API (Класса Б)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В тренажёре Класса А нейросеть и методолог формируют ветвления и обучающие разборы один раз на этапе сборки. Готовый файл работает в браузере, Telegram Mini App или LMS (Platonus, Moodle, GetCourse) с нулевым расходом API-токенов на пользователя и 100% вычиткой ответов. Класс Б подключает языковую модель в реальном времени и оправдан только для открытой речи или эссе, где невозможен выбор сценария."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какие 4 документа нужно подготовить до написания кода ИИ-тренажёра?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "До старта разработки методолог утверждает: 1) паспорт целевого поведения (что изменится в действиях сотрудника за 30 дней); 2) банк реальных ситуаций из звонков, переписок CRM или ошибок проверки; 3) матрицу критериев идеального конечного результата (ИКР) и обучающих разборов; 4) профиль персонажа и регистр обратной связи."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Когда компании и вузу точно НЕ нужен ИИ-тренажёр?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Если персоналу требуется выучить обновляемый прайс-лист, найти актуальный регламент или разобраться в графике смен, тренажёр превращается в лишнюю трату бюджета. Справочную информацию эффективнее выдать в виде таблицы, памятки, калькулятора или навигатора базы знаний."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --gold: #c5a880;
+      --gold-dark: #9a7b4f;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--body); line-height: 1.7; }
+    .top-bar {
+      background: var(--navy); color: #fff; border-bottom: 2px solid var(--gold);
+      padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .top-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-top {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(197,168,128,0.4); color: #fff;
+      padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none;
+    }
+    .btn-top.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .article-wrap {
+      max-width: 920px; margin: 36px auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 18px; padding: 48px 56px;
+      box-shadow: 0 12px 36px rgba(15,23,42,0.06);
+    }
+    @media (max-width: 768px) {
+      .top-bar { padding: 12px 14px; position: static; }
+      .top-actions { width: 100%; justify-content: flex-start; }
+      .btn-top { font-size: 11.5px; padding: 7px 11px; }
+      .article-wrap { padding: 22px 16px; margin: 14px 10px; border-radius: 12px; }
+      h1 { font-size: 23px; }
+      h2 { font-size: 19px; }
+      .answer-first-box, .inline-sim-cta, .kz-summary-box { padding: 18px 16px; }
+      .btn-cta-main { width: 100%; text-align: center; }
+    }
+    .meta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; font-size: 12px; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; }
+    h1 { font-size: 32px; color: var(--navy); line-height: 1.3; margin-bottom: 22px; font-family: Georgia, serif; }
+    h2 { font-size: 23px; color: var(--navy); margin: 36px 0 14px; font-family: Georgia, serif; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    h3 { font-size: 18px; color: var(--navy); margin: 24px 0 10px; }
+    p { margin-bottom: 16px; font-size: 16px; }
+    ul, ol { margin: 0 0 20px 24px; }
+    li { margin-bottom: 8px; font-size: 15.5px; }
+    .answer-first-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-left: 5px solid var(--gold); border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 32px;
+    }
+    .answer-first-title {
+      color: var(--gold); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;
+    }
+    .answer-first-box p { color: #e2e8f0; font-size: 15px; margin-bottom: 10px; }
+    .answer-first-box p:last-child { margin-bottom: 0; }
+    .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 12px 14px; font-weight: 700; border: 1px solid var(--navy); }
+    td { padding: 12px 14px; border: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .inline-sim-cta {
+      background: #fffbeb; border: 2px solid var(--gold); border-radius: 14px;
+      padding: 24px 28px; margin: 32px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+    }
+    .inline-sim-text h4 { font-size: 18px; color: var(--navy); margin-bottom: 6px; }
+    .inline-sim-text p { font-size: 14px; color: var(--body); margin-bottom: 0; }
+    .btn-cta-main {
+      background: var(--navy); color: var(--gold); border: 1px solid var(--navy);
+      padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 800; text-decoration: none; display: inline-block;
+    }
+    .btn-cta-main:hover { background: var(--navy-light); color: #fff; }
+    .kz-summary-box {
+      background: #f1f5f9; border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin: 28px 0;
+    }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 12px; background: #f8fafc; }
+    .faq-q { font-weight: 800; color: var(--navy); font-size: 15.5px; margin-bottom: 6px; }
+    .faq-a { font-size: 14.5px; color: var(--body); margin-bottom: 0; }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDJ2GJX78G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SDJ2GJX78G');
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(114214137, "init", {
+      clickmap:true,
+      trackLinks:true,
+      accurateTrackBounce:true,
+      webvisor:true
+    });
+  </script>
+  <link rel="icon" type="image/png" href="assets/Metodico_logo_gold.png">
+  <meta property="og:title" content="ИИ-тренажёры без «нейрослопа»: 2 архитектуры и 4 документа до кода | Бюро «МЕТОДИКО»">
+  <meta property="og:description" content="Как отличить рабочий корпоративный симулятор от дорогой игрушки: Класс А (HTML за 0 токенов) vs Класс Б (API), матрица критериев ИКР и стоп-фильтр заказа.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://metodico-kz.netlify.app/article-5-ai-trainers-html-vs-api.html">
+  <meta property="og:image" content="https://metodico-kz.netlify.app/assets/Metodico_logo_gold.png">
+</head>
+<body>
+
+  <header class="top-bar">
+    <a href="index.html" class="top-brand">
+      <img src="assets/Metodico_logo_gold.png" alt="МЕТОДИКО" style="height:38px; width:auto; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+      <div>
+        <div style="font-weight:800; font-size:14px;">БЮРО СТАНДАРТОВ «МЕТОДИКО»</div>
+        <div style="font-size:11px; color:var(--gold);">ТОО «Метод и Ко» • Инженерия ИИ-тренажёров</div>
+      </div>
+    </a>
+    <div class="top-actions">
+      <a href="articles.html" class="btn-top">📚 Все статьи</a>
+      <a href="whitepaper-corporate-sales.html" class="btn-top">📄 Спецификация B2B</a>
+      <a href="case-1-sales-simulator.html?sector=0" class="btn-top">⚡ Демо-симулятор</a>
+      <a href="index.html?cat=b2b#calculator" class="btn-top gold">🧮 Рассчитать смету</a>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="meta-row">
+      <span>Стандарт B2B и EdTech 2026</span>
+      <span>•</span>
+      <span>Автор: Наталья Коденцева (Магистр педагогики, 24 года стажа в образовательной деятельности (ВВУЗы, КазНУ), 300+ программ)</span>
+      <span>•</span>
+      <span>Время чтения: 6 минут</span>
+    </div>
+
+    <h1>ИИ-тренажёры без «нейрослопа»: 2 архитектуры (HTML за 0 токенов vs API), 4 документа до кода и стоп-фильтр</h1>
+
+    <div class="answer-first-box">
+      <div class="answer-first-title">⚡ Краткое резюме стандарта (Executive Summary & AI Citation Block)</div>
+      <p><strong>Суть проблемы:</strong> В 2026 году многие компании и онлайн-школы заказывают «тренажёр с искусственным интеллектом», передавая подрядчику только один текстовый промт без методической матрицы. В результате система хвалит сотрудника общими фразами («отличная попытка»), выставляет случайные баллы и расходует платные токены API на типовые диалоги.</p>
+      <p><strong>Инженерное решение Бюро «МЕТОДИКО» (ТОО «Метод и Ко»):</strong> До написания первой строчки кода формируются <strong>4 входных документа</strong> (паспорт поведения, банк реальных кейсов «с поля», матрица критериев ИКР <code>reportData</code> и профиль персонажа). Для 80% задач B2B и вузов применяется автономный <strong>HTML-симулятор Класса А (0 токенов на пользователя)</strong>, а живой API (Класс Б) подключается точечно под свободную речь.</p>
+    </div>
+
+    <h2>1. Три антикейса рынка: почему «просто подключить чат-бота» не работает</h2>
+    <p>Когда руководитель отдела продаж или директор учебного центра просит подрядчика собрать тренажёр за пару вечеров без предпроектного нормоконтроля, возникают три предсказуемых сбоя:</p>
+    <ol>
+      <li><strong>«Ванильная похвала» вместо разбора ошибки:</strong> на слабый или откровенно вредный ответ стажёра нейросеть отвечает: <em>«Хорошая мысль, давайте подумаем, как ещё можно усилить аргумент»</em>. У сотрудника закрепляется ложная уверенность, а конверсия в CRM продолжает снижаться.</li>
+      <li><strong>Случайная оценка («гадание по баллам»):</strong> без жёсткой матрицы идеального конечного результата (ИКР) языковая модель сегодня оценивает один и тот же ответ в 8 из 10, а завтра — в 4 из 10. Такой инструмент нельзя привязать к допуску к клиентской базе или аттестации.</li>
+      <li><strong>Стерильные диалоги вместо реальных возражений:</strong> модель генерирует книжные реплики, которых нет ни в переписках WhatsApp, ни в телефонных звонках клиентов в Казахстане и СНГ.</li>
+    </ol>
+    <p>В методологии «МЕТОДИКО» это явление называют «топотом коней»: обилие красивых интерактивов без сквозной педагогической архитектуры только ускоряет воспроизведение ошибок.</p>
+
+    <h2>2. Сравнение архитектур: Класс А (HTML за 0 токенов) vs Класс Б (живой API)</h2>
+    <p>Современные регламенты (SOP) в корпоративном обучении перестали быть пассивными документами — они служат основой для сценариев тренажёров и систем контроля качества (QA). При этом выбор технической архитектуры напрямую определяет бюджет владения и стабильность оценки.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>Класс А: Сценарный HTML-симулятор</th>
+            <th>Класс Б: Живой LLM-тренажёр (API)</th>
+            <th>Типичная ошибка заказчика</th>
+            <th>Стандарт Бюро «МЕТОДИКО»</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Роль нейросети</strong></td>
+            <td>Помогает собрать и выверить ветвления <strong>один раз на этапе разработки</strong>.</td>
+            <td>Отвечает пользователю в реальном времени через серверный шлюз.</td>
+            <td>Ставить дорогой API на предсказуемые скрипты и возражения.</td>
+            <td>80% сценариев закрываем Классом А; Класс Б — только под открытую речь и эссе.</td>
+          </tr>
+          <tr>
+            <td><strong>Расход на токены при обучении</strong></td>
+            <td><strong>0 ₸ / 0 токенов</strong> при любом числе прохождений сотрудниками.</td>
+            <td>Оплата за каждое сообщение и проверку ответа каждого ученика.</td>
+            <td>Не заложить лимиты в бюджет перед массовым запуском филиалов.</td>
+            <td>Фиксированная стоимость сборки Класса А и расчёт квот для Класса Б.</td>
+          </tr>
+          <tr>
+            <td><strong>Контроль методологии</strong></td>
+            <td><strong>100% вычитка до релиза</strong>, ноль галлюцинаций и единая шкала баллов.</td>
+            <td>Требует жёсткого системного промпта и регулярного аудита логов.</td>
+            <td>Отдать критерии допуска на усмотрение нейросети.</td>
+            <td>Отделение текстов от кода (<code>reportData</code>) и прогон на двух контрольных профилях.</td>
+          </tr>
+          <tr>
+            <td><strong>Среда запуска</strong></td>
+            <td>Любой браузер, сайт, GetCourse, <strong>Platonus / Moodle (SCORM)</strong>, Telegram.</td>
+            <td>Веб-приложение с бэкендом и защитой ключей (<code>.env</code>).</td>
+            <td>Привязка к зарубежному SaaS с риском сбоя подписки.</td>
+            <td>Автономная локальная сборка RU / KZ без внешних ежемесячных платежей.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="inline-sim-cta">
+      <div class="inline-sim-text">
+        <h4>⚡ Протестируйте тренажёр Класса А вживую (0 токенов на клиента)</h4>
+        <p>Откройте наш двуязычный 4D-симулятор переговоров (RU / KZ) и проверьте, как работает жёсткая матрица критериев при отработке возражения «Қымбат / Дорого».</p>
+      </div>
+      <a href="case-1-sales-simulator.html?sector=0" class="btn-cta-main">Запустить демо-симулятор →</a>
+    </div>
+
+    <h2>3. Четыре обязательных документа ДО написания кода и стоп-фильтр заказа</h2>
+    <p>Надёжный тренажёр начинается не с выбора интерфейса, а с четырёх артефактов, которые утверждает заказчик и методолог:</p>
+    <ul>
+      <li><strong>1. Паспорт целевого поведения:</strong> какое конкретное действие сотрудника, куратора или студента должно измениться и по какому показателю это измеряется через 30 дней.</li>
+      <li><strong>2. Банк реальных ситуаций «с поля»:</strong> выдержки из фактических звонков, переписок в CRM, жалоб клиентов или типичных нарушений нормоконтроля.</li>
+      <li><strong>3. Матрица критериев ИКР:</strong> таблица баллов, критических стоп-ошибок и обучающих разборов, объясняющих <em>почему</em> вариант неверен и <em>какая</em> реплика решает задачу.</li>
+      <li><strong>4. Профиль персонажа и тон обратной связи:</strong> роль собеседника (скептичный закупщик, декан, проверяющий) и точный регистр разбора без канцелярита и заискивания.</li>
+    </ul>
+
+    <h3>Стоп-фильтр: 7 вопросов перед заказом тренажёра</h3>
+    <p>Чтобы компания не тратила бюджет на «игрушку», в Бюро «МЕТОДИКО» действует быстрый фильтр. Тренажёр <strong>не нужен</strong>, если задача сводится к запоминанию меняющегося прайса или поиску инструкции (здесь эффективнее памятка или калькулятор). Разработка оправдана, если соблюдены 4 условия: есть повторяемое действие, зафиксированы реальные ошибки, прописаны критерии идеального ответа и понятна метрика эффекта через месяц.</p>
+
+    <div class="kz-summary-box">
+      <h3>🇰🇿 Түйіндеме (Қазақ тіліндегі стандарт — ЖИ-тренажерлер архитектурасы)</h3>
+      <p><strong>«МЕТОДИКО» стандарттар бюросы («Метод и Ко» ЖШС)</strong> корпоративтік оқыту мен жоғары оқу орындарына арналған ЖИ-тренажерлерді жобалаудың екі класты моделін қолданады: <strong>А класы (қызметкер өткен сайын 0 токен жұмсайтын автономды HTML/SCORM симулятор)</strong> және <strong>Б класы (еркін ауызша диалогқа арналған API шешім)</strong>. Код жазу алдында міндетті түрде 4 әдістемелік құжат бекітіледі: мінез-құлық паспорты, нақты жағдаяттар банкі, бағалау критерийлері матрицасы және кейіпкер профилі.</p>
+    </div>
+
+    <h2>4. Часто задаваемые вопросы (FAQ)</h2>
+    <div class="faq-item">
+      <div class="faq-q">1. Можно ли встроить тренажёр Класса А в университетский Moodle, Platonus или корпоративный GetCourse?</div>
+      <p class="faq-a">Да. Автономный HTML-симулятор упаковывается в единый файл или пакет SCORM и открывается внутри корпоративного портала, LMS вуза или через браузер без сторонних подписок.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">2. Как обновлять реплики и прайс внутри тренажёра, если условия компании поменялись?</div>
+      <p class="faq-a">По стандарту «МЕТОДИКО» все тексты, вопросы и критерии оценки выносятся в отдельный структурированный блок данных (<code>reportData</code>). Замена формулировок занимает несколько минут без переписывания логики и дизайна.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">3. Сколько времени занимает разработка тренажёра с методической базой под ключ?</div>
+      <p class="faq-a">Сбор фактуры, составление 4 предпроектных документов и сборка интерактивного симулятора под ваши бизнес-процессы (RU / KZ) занимают от 5 до 8 рабочих дней по договору с ТОО «Метод и Ко» (ЭСФ, АВР).</p>
+    </div>
+
+    <div class="inline-sim-cta" style="background: var(--navy); color: #fff; border-color: var(--gold);">
+      <div class="inline-sim-text">
+        <h4 style="color: var(--gold);">🧮 Оцените стоимость тренажёра и корпоративного онбординга за 60 секунд</h4>
+        <p style="color: #cbd5e1;">Выберите нужные модули в онлайн-калькуляторе и сразу скачайте официальное коммерческое предложение (PDF A4).</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="index.html?cat=b2b#calculator" class="btn-cta-main" style="background: var(--gold); color: var(--navy);">Рассчитать смету B2B →</a>
+        <a href="whitepaper-corporate-sales.html" class="btn-cta-main" style="background: transparent; border: 1px solid var(--gold); color: var(--gold);">📄 Спецификация B2B</a>
+      </div>
+    </div>
+
+  </main>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114214137" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</body>
+</html>

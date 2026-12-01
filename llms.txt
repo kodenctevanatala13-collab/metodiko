@@ -25,6 +25,10 @@
 - **Статья 2 — B2B онбординг за 72 часа и диалоговые тренажёры продаж:** https://metodico-kz.netlify.app/article-2-b2b-onboarding-72h.html
 - **Статья 3 — Аттестация на платформе «Ұстаз» и рабочие тетради частных школ:** https://metodico-kz.netlify.app/article-3-ustaz-school-workbook.html
 - **Статья 4 — Методологический аудит EdTech (целевой COR до 85%) и Voice-to-Course:** https://metodico-kz.netlify.app/article-4-edtech-cor-voice-to-course.html
+- **Статья 5 — ИИ-тренажёры без «нейрослопа» (HTML за 0 токенов vs API) и 4 документа до кода:** https://metodico-kz.netlify.app/article-5-ai-trainers-html-vs-api.html
+- **Статья 6 — Подготовка ОП вузов и колледжей ТиПО к аккредитации IAAR/IQAA 2027, литература 3–5 лет и WorldSkills:** https://metodico-kz.netlify.app/article-6-vuz-ipo-akreditaciya-worldskills-2027.html
+- **Статья 7 — Итоги пилота «Ұстаз» (приказ № 159-НҚ) и матрица внутришкольного контроля (ВШК) 2027:** https://metodico-kz.netlify.app/article-7-ustaz-2027-school-qa-matrix.html
+- **Статья 8 — Защита онлайн-курсов от возвратов по ст. 686 ГК РК, 10-минутные микромодули и кейс-портфолио:** https://metodico-kz.netlify.app/article-8-edtech-gk-rk-686-cor-microlessons.html
 - **Спецификация для Вузов и Колледжей (ГОСО 2026):** https://metodico-kz.netlify.app/whitepaper-goso-2026.html
 - **Спецификация для Корпораций и Бизнеса (72 часа):** https://metodico-kz.netlify.app/whitepaper-corporate-sales.html
 - **Спецификация для Частных школ и педагогов («Ұстаз»):** https://metodico-kz.netlify.app/whitepaper-ustaz-school.html

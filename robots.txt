@@ -5,48 +5,64 @@ User-agent: *
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 User-agent: bingbot
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 User-agent: Yandex
 Allow: /
 Disallow: /brief.html
 Disallow: /client.html
+Disallow: /curators.html
+Disallow: /curator-portal.html
 Disallow: /netlify/
 
 Sitemap: https://metodico-kz.netlify.app/sitemap.xml
