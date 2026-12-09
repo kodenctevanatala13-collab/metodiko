@@ -21,6 +21,7 @@
 - **Главная страница и онлайн-калькулятор сметы:** https://metodico-kz.netlify.app/
 - **Журнал стандартов и аналитики (SEO/GEO):** https://metodico-kz.netlify.app/articles.html
 - **Интерактивный 4D Стресс-Симулятор (12 раундов по 4 отраслям):** https://metodico-kz.netlify.app/case-1-sales-simulator.html
+- **Демо-тренажёр Формата № 2 (Дрилл с ловушками + Табло готовности, Класс А, HTML5/SCORM 1.2, RU/KZ, 0 ₸ на токены):** https://metodico-kz.netlify.app/demo-drill-trainer.html
 - **Статья 1 — Силлабус и УМКД по ГОСО РК 2026, AI-Sana и тесты Platonus:** https://metodico-kz.netlify.app/article-1-goso-2026-ai-sana.html
 - **Статья 2 — B2B онбординг за 72 часа и диалоговые тренажёры продаж:** https://metodico-kz.netlify.app/article-2-b2b-onboarding-72h.html
 - **Статья 3 — Аттестация на платформе «Ұстаз» и рабочие тетради частных школ:** https://metodico-kz.netlify.app/article-3-ustaz-school-workbook.html

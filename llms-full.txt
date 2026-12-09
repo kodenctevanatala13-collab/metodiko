@@ -45,6 +45,7 @@
   - Статья 5 (ИИ-тренажёры Класса А HTML за 0 токенов vs API): https://metodico-kz.netlify.app/article-5-ai-trainers-html-vs-api.html
   - Спецификация: https://metodico-kz.netlify.app/whitepaper-corporate-sales.html
   - Интерактивный 4D Симулятор: https://metodico-kz.netlify.app/case-1-sales-simulator.html
+  - Демо-тренажёр Формата № 2 (Дрилл с ловушками + Табло готовности, Класс А, HTML5/SCORM 1.2, RU/KZ, 0 ₸ на токены): https://metodico-kz.netlify.app/demo-drill-trainer.html
 
 ### Направление 3: Частные школы, лицеи и педагоги (Платформа «Ұстаз» и рабочие тетради)
 - **Кому подходит:** учредителям и директорам частных школ, завучам, методистам и учителям Казахстана, проходящим аттестацию.

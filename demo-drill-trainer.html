@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Формат № 2: Дрилл-тренажёр с ловушками и Табло готовности (Demo RU/KZ) | Бюро «МЕТОДИКО»</title>
+  <meta name="description" content="Интерактивный двуязычный демо-тренажёр Класса А (HTML5 / SCORM 1.2, 0 ₸ на токены): диагностика типовых ошибок-ловушек, защита от опечаток и Табло готовности руководителя. Бюро стандартов «МЕТОДИКО» (ТОО «Метод и Ко»).">
+  <meta name="keywords" content="дрилл-тренажер HTML5 SCORM Казахстан, тренажер с диагностикой ошибок, табло готовности к СОР и аттестации, Устаз, ГОСО 2026, Бюро стандартов МЕТОДИКО, ТОО Метод и Ко">
+  <link rel="canonical" href="https://metodico-kz.netlify.app/demo-drill-trainer.html">
+  <link rel="icon" type="image/png" href="assets/Metodico_logo_gold.png">
+
+  <meta property="og:title" content="Формат № 2: Дрилл-тренажёр с ловушками + Табло готовности (Demo RU/KZ) | «МЕТОДИКО»">
+  <meta property="og:description" content="Автономный HTML5/SCORM-тренажёр Класса А с нулевым расходом ИИ-токенов: 2 контура (Участник + Руководитель), RU/KZ в 1 клик и диагностика конкретных ошибок.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metodico-kz.netlify.app/demo-drill-trainer.html">
+  <meta property="og:image" content="https://metodico-kz.netlify.app/assets/Metodico_logo_gold.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDJ2GJX78G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SDJ2GJX78G');
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(114214137, "init", {
+      clickmap:true,
+      trackLinks:true,
+      accurateTrackBounce:true,
+      webvisor:true
+    });
+  </script>
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --gold: #c5a880;
+      --gold-dark: #9a7b4f;
+      --gold-soft: #fefaf2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .top-brand img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .top-brand-title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .top-brand-sub {
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 168, 128, 0.4);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-top.gold {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 28px;
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(197, 168, 128, 0.16);
+      border: 1px solid rgba(197, 168, 128, 0.5);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      line-height: 1.28;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .passport-strip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 168, 128, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+    }
+
+    .passport-strip strong {
+      color: var(--gold);
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .role-tab {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      color: var(--text);
+    }
+
+    .role-tab:hover {
+      border-color: var(--gold);
+    }
+
+    .role-tab.active {
+      background: var(--navy);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .role-tab-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .role-tab-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .role-tab.active .role-tab-sub {
+      color: var(--gold);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .drill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-pill {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .module-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      border: 1px solid #ead8b8;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .invite-trap-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .task-prompt {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      color: var(--navy);
+      line-height: 1.42;
+      margin-bottom: 14px;
+    }
+
+    .task-context {
+      background: #f1f5f9;
+      border-left: 3px solid var(--navy);
+      padding: 11px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      color: var(--body);
+      margin-bottom: 16px;
+    }
+
+    .attempt-row {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--gold-dark);
+      background: var(--gold-soft);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .choice-btn.is-correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .choice-btn.is-wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .choice-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .short-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .drill-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      color: var(--navy);
+      background: #fff;
+    }
+
+    .drill-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--gold);
+      border: 1px solid var(--navy);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border: 1px solid var(--gold);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .helper-keys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .helper-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .helper-key {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .helper-key:hover {
+      border-color: var(--gold-dark);
+      background: var(--gold-soft);
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.success {
+      background: var(--green-bg);
+      border: 1.5px solid var(--green-border);
+      color: #14532d;
+    }
+
+    .feedback-box.guard {
+      background: var(--blue-bg);
+      border: 1.5px solid var(--blue-border);
+      color: #1e3a8a;
+    }
+
+    .feedback-box.trap {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: #78350f;
+    }
+
+    .feedback-box.solution {
+      background: var(--red-bg);
+      border: 1.5px solid var(--red-border);
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+
+    .solution-block {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.2);
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .next-row {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Dashboard */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .metric-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .metric-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-h {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 128px;
+      padding: 10px 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 34px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--navy) 100%);
+      border-radius: 6px 6px 0 0;
+      min-height: 8px;
+      transition: height 0.25s ease;
+    }
+
+    .bar-day {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      padding-bottom: 4px;
+    }
+
+    .countdown-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .countdown-days {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .traffic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .traffic-col {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .traffic-col.green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .traffic-col.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .traffic-col.red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .traffic-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .traffic-item {
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 9px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .traffic-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .traffic-item strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .traffic-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .cta-box {
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cta-box h3 {
+      font-family: Georgia, serif;
+      color: var(--gold);
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+
+    .cta-box p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      max-width: 540px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .finish-card {
+      text-align: left;
+    }
+
+    .finish-score {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 8px 0;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        padding: 12px 14px;
+        position: static;
+      }
+      .top-actions {
+        width: 100%;
+      }
+      .hero-card {
+        padding: 20px 16px;
+      }
+      .hero-card h1 {
+        font-size: 21px;
+      }
+      .role-tabs {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px 15px;
+      }
+      .metrics-grid,
+      .dash-grid,
+      .traffic-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-primary,
+      .btn-gold,
+      .btn-outline {
+        width: 100%;
+      }
+      .cta-actions {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <a href="index.html" class="top-brand">
+      <img src="assets/Metodico_logo_gold.png" alt="МЕТОДИКО">
+      <div>
+        <div class="top-brand-title" id="hdr-brand">БЮРО СТАНДАРТОВ «МЕТОДИКО»</div>
+        <div class="top-brand-sub" id="hdr-sub">ТОО «Метод и Ко» • Формат № 2 (Класс А)</div>
+      </div>
+    </a>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btn-lang-ru" onclick="setLang('ru')">RU</button>
+        <button type="button" class="lang-btn" id="btn-lang-kz" onclick="setLang('kz')">KZ</button>
+      </div>
+      <a href="article-5-ai-trainers-html-vs-api.html" class="btn-top" id="hdr-article">📘 Архитектура HTML vs API</a>
+      <a href="index.html#calculator" class="btn-top gold" id="hdr-calc">🧮 Калькулятор КП</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-badge" id="hero-badge">Демонстрация стандарта • Формат № 2</div>
+      <h1 id="hero-title">Дрилл-тренажёр с диагностикой «ловушек» + Табло готовности</h1>
+      <p class="hero-desc" id="hero-desc">
+        Эталон Класса А для школ (СОР/СОЧ, «Ұстаз»), вузов (ГОСО 2026) и корпораций (ТБ, НПА, нормативы). Тренажёр распознаёт конкретную причину ошибки, отличает опечатку от незнания правила и сразу формирует «Табло руководителя».
+      </p>
+      <div class="passport-strip" id="passport-strip"></div>
+    </section>
+
+    <div class="role-tabs" role="tablist">
+      <button type="button" class="role-tab active" id="tab-btn-learner" onclick="switchRoleTab('learner')">
+        <span class="role-tab-title" id="tab-learner-title">1. Как учится участник (3 задания)</span>
+        <span class="role-tab-sub" id="tab-learner-sub">Ловушки ошибок + защита от опечаток</span>
+      </button>
+      <button type="button" class="role-tab" id="tab-btn-leader" onclick="switchRoleTab('leader')">
+        <span class="role-tab-title" id="tab-leader-title">2. Что видит руководитель (Табло)</span>
+        <span class="role-tab-sub" id="tab-leader-sub">Светофор усвоения + отсчёт до проверки</span>
+      </button>
+    </div>
+
+    <!-- ВКЛАДКА 1: КОНТУР ОБУЧАЕМОГО -->
+    <section id="panel-learner" class="panel active">
+      <div class="card" id="drill-card">
+        <div class="drill-header">
+          <span class="progress-pill" id="drill-progress">1 из 3</span>
+          <span class="module-badge" id="drill-module"></span>
+        </div>
+
+        <div class="invite-trap-banner" id="invite-trap"></div>
+
+        <div id="task-stage">
+          <h2 class="task-prompt" id="task-prompt"></h2>
+          <div class="task-context" id="task-context"></div>
+          <div class="attempt-row" id="attempt-row"></div>
+
+          <div id="interaction-area"></div>
+
+          <div class="feedback-box" id="feedback-box">
+            <div class="feedback-title" id="feedback-title"></div>
+            <div id="feedback-text"></div>
+            <div class="solution-block" id="solution-block" style="display:none;"></div>
+          </div>
+
+          <div class="next-row" id="next-row" style="display:none;">
+            <button type="button" class="btn-primary" id="btn-next-task" onclick="nextTask()"></button>
+          </div>
+        </div>
+
+        <div id="finish-stage" class="finish-card" style="display:none;">
+          <div class="module-badge" id="finish-badge"></div>
+          <div class="finish-score" id="finish-score"></div>
+          <p id="finish-desc" style="margin-bottom: 16px;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="btn-go-leader" onclick="switchRoleTab('leader')"></button>
+            <a href="index.html#calculator" class="btn-gold" id="btn-finish-calc"></a>
+            <button type="button" class="btn-outline" id="btn-restart" onclick="restartDrill()"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ТАБЛО РУКОВОДИТЕЛЯ -->
+    <section id="panel-leader" class="panel">
+      <div class="metrics-grid" id="metrics-grid"></div>
+
+      <div class="dash-grid">
+        <div class="card" style="margin-bottom:0;">
+          <h2 class="section-h" id="bars-title"></h2>
+          <div class="bars-wrap" id="bars-wrap"></div>
+          <p id="bars-caption" style="font-size:12.5px; color:var(--muted); margin-top:10px;"></p>
+        </div>
+
+        <div class="countdown-box" id="countdown-box"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-h" id="traffic-title"></h2>
+        <p id="traffic-sub" style="font-size:13.5px; color:var(--muted); margin-bottom:14px;"></p>
+        <div class="traffic-grid" id="traffic-grid"></div>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h3 id="cta-title">Нужен такой тренажёр под ваши темы, НПА или аттестацию?</h3>
+        <p id="cta-desc">Сделаем мини-демо на 3 задания для защиты проекта или полную разработку под ключ (HTML5 / SCORM 1.2 для Moodle, Platonus, корпоративной LMS) по договору с ТОО «Метод и Ко» (ЭСФ, АВР, ст. 963 ГК РК).</p>
+      </div>
+      <div class="cta-actions">
+        <a href="index.html#calculator" class="btn-gold" id="cta-calc">🧮 Рассчитать смету →</a>
+        <a href="article-5-ai-trainers-html-vs-api.html" class="btn-top" id="cta-spec">📘 Подробнее о Классе А</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TRAINER_DATA = {
+      meta: {
+        brand_ru: "БЮРО СТАНДАРТОВ «МЕТОДИКО»",
+        brand_kz: "«МЕТОДИКО» СТАНДАРТТАР БЮРОСЫ",
+        sub_ru: "ТОО «Метод и Ко» • Формат № 2 (Класс А)",
+        sub_kz: "«Метод и Ко» ЖШС • № 2 Формат (А класы)",
+        hdr_article_ru: "📘 Архитектура HTML vs API",
+        hdr_article_kz: "📘 HTML vs API сәулеті",
+        hdr_calc_ru: "🧮 Калькулятор КП",
+        hdr_calc_kz: "🧮 КҰ калькуляторы",
+        hero_badge_ru: "Демонстрация стандарта • Формат № 2",
+        hero_badge_kz: "Стандарт демонстрациясы • № 2 Формат",
+        title_ru: "Дрилл-тренажёр с диагностикой «ловушек» + Табло готовности",
+        title_kz: "«Тұзақ» қателерді талдайтын дрилл-жаттықтырушы + Дайындық таблосы",
+        desc_ru: "Эталон Класса А для школ (СОР/СОЧ, «Ұстаз»), вузов (ГОСО 2026) и корпораций (ТБ, НПА, нормативы). Тренажёр распознаёт конкретную причину ошибки, отличает опечатку от незнания правила и сразу формирует «Табло руководителя».",
+        desc_kz: "Мектептер (БЖБ/ТЖБ, «Ұстаз»), ЖОО (МЖМБС 2026) және корпорациялар (ҚТ, НҚА, нормативтер) үшін А класының эталоны. Жаттықтырушы қатенің нақты себебін таниды, техникалық жаңылысты білім олқылығынан ажыратады және бірден «Басшы таблосын» құрады.",
+        passport_ru: "<strong>Паспорт поставки:</strong> Класс А · Автономный HTML5 / SCORM 1.2 · RU/KZ · 0 ₸ на токены · Передача прав по ст. 963 ГК РК",
+        passport_kz: "<strong>Жеткізу паспорты:</strong> А класы · Автономды HTML5 / SCORM 1.2 · RU/KZ · Токенге 0 ₸ · ҚР АК 963-бабы бойынша құқық беру",
+        tab_learner_title_ru: "1. Как учится участник (3 задания)",
+        tab_learner_title_kz: "1. Қатысушы қалай оқиды (3 тапсырма)",
+        tab_learner_sub_ru: "Ловушки ошибок + защита от опечаток",
+        tab_learner_sub_kz: "Қате тұзақтары + жаңылыстан қорғау",
+        tab_leader_title_ru: "2. Что видит руководитель (Табло)",
+        tab_leader_title_kz: "2. Басшы не көреді (Табло)",
+        tab_leader_sub_ru: "Светофор усвоения + отсчёт до проверки",
+        tab_leader_sub_kz: "Меңгеру бағдаршамы + тексеріске дейінгі санақ",
+        invite_ru: "💡 Приём мгновенного доверия: попробуйте ошибиться! Выберите слабую формулировку или введите «85%» вместо числа — увидите, что тренажёр разбирает именно вашу ошибку, а не просто пишет «неверно».",
+        invite_kz: "💡 Сенімді бірден тексеру тәсілі: қателесіп көріңіз! Әлсіз тұжырымды таңдаңыз немесе санның орнына «85%» деп енгізіңіз — жүйе жай «қате» демей, нақты себебін түсіндіретінін көресіз.",
+        cta_title_ru: "Нужен такой тренажёр под ваши темы, НПА или аттестацию?",
+        cta_title_kz: "Тақырыптарыңызға, НҚА-ға немесе аттестаттауға осындай жаттықтырушы керек пе?",
+        cta_desc_ru: "Сделаем мини-демо на 3 задания для защиты проекта или полную разработку под ключ (HTML5 / SCORM 1.2 для Moodle, Platonus, корпоративной LMS) по договору с ТОО «Метод и Ко» (ЭСФ, АВР, ст. 963 ГК РК).",
+        cta_desc_kz: "Жобаны қорғау үшін 3 тапсырмадан тұратын мини-демо немесе толық нұсқасын (Moodle, Platonus, корпоративтік LMS үшін HTML5 / SCORM 1.2) «Метод и Ко» ЖШС шартымен (ЭШФ, ОЖА, ҚР АК 963-бабы) әзірлейміз.",
+        cta_calc_ru: "🧮 Рассчитать смету →",
+        cta_calc_kz: "🧮 Сметаны есептеу →",
+        cta_spec_ru: "📘 Подробнее о Классе А",
+        cta_spec_kz: "📘 А класы туралы толығырақ"
+      },
+      ui: {
+        of_ru: "из",
+        of_kz: "/",
+        attempt_ru: "Попытка",
+        attempt_kz: "Талпыныс",
+        check_btn_ru: "Проверить ответ",
+        check_btn_kz: "Жауапты тексеру",
+        input_ph_ru: "Введите число (например, 17)",
+        input_ph_kz: "Сан енгізіңіз (мысалы, 17)",
+        helper_lbl_ru: "Быстрый ввод (для проверки ловушек):",
+        helper_lbl_kz: "Жылдам енгізу (тұзақтарды тексеру үшін):",
+        next_ru: "Следующее задание →",
+        next_kz: "Келесі тапсырма →",
+        finish_btn_ru: "Завершить и посмотреть итог →",
+        finish_btn_kz: "Аяқтап, қорытындыны көру →",
+        solved_title_ru: "✅ Верно! Норматив выполнен",
+        solved_title_kz: "✅ Дұрыс! Норматив орындалды",
+        guard_title_ru: "ℹ️ Форматная подсказка (попытка НЕ списана)",
+        guard_title_kz: "ℹ️ Форматтық ескерту (талпыныс есептен шығарылған ЖОҚ)",
+        trap_title_ru: "⚠️ Выявлена типовая ошибка-ловушка (осталась 1 попытка)",
+        trap_title_kz: "⚠️ Типтік қате-тұзақ анықталды (1 талпыныс қалды)",
+        solution_title_ru: "📘 Использованы 2 попытки — разбираем эталонное решение",
+        solution_title_kz: "📘 2 талпыныс қолданылды — эталонды шешімді талдаймыз",
+        solution_lbl_ru: "Эталон:",
+        solution_lbl_kz: "Эталон:",
+        finish_badge_ru: "Демо-раунд завершён",
+        finish_badge_kz: "Демо-раунд аяқталды",
+        finish_score_ru: "Освоено модулей: {ok} из {total}",
+        finish_score_kz: "Меңгерілген модульдер: {ok} / {total}",
+        finish_desc_ru: "Все ваши ответы и попытки уже переданы во вкладку «Табло руководителя» (без отправки данных на внешние серверы). Откройте Табло, чтобы увидеть управленческую картину.",
+        finish_desc_kz: "Барлық жауаптарыңыз бен талпыныстарыңыз «Басшы таблосы» қойындысына жіберілді (деректер сыртқы серверлерге кетпейді). Басқару көрінісін көру үшін Таблоны ашыңыз.",
+        go_leader_ru: "📊 Открыть Табло руководителя →",
+        go_leader_kz: "📊 Басшы таблосын ашу →",
+        finish_calc_ru: "🧮 Заказать демо под свои темы",
+        finish_calc_kz: "🧮 Өз тақырыбыңызға демо тапсырыс беру",
+        restart_ru: "↺ Пройти ещё раз",
+        restart_kz: "↺ Қайта өту"
+      },
+      tasks: [
+        {
+          id: "t1",
+          module_ru: "Модуль 1 · Вузы: ГОСО РК 2026 и таксономия Блума",
+          module_kz: "1-модуль · ЖОО: ҚР МЖМБС 2026 және Блум таксономиясы",
+          input_mode: "choice",
+          max_attempts: 2,
+          prompt_ru: "Какая формулировка результата обучения (РО) в силлабусе вуза соответствует стандарту ГОСО РК 2026 для уровня «Анализ»?",
+          prompt_kz: "ЖОО силлабусындағы оқыту нәтижесінің (ОН) қай тұжырымы ҚР МЖМБС 2026 стандарты бойынша «Талдау» деңгейіне сай келеді?",
+          context_ru: "Экспертная комиссия IAAR/IQAA проверяет измеримость результатов обучения и отсекает общие глаголы, которые нельзя объективно проверить на экзамене.",
+          context_kz: "IAAR/IQAA сараптамалық комиссиясы оқыту нәтижелерінің өлшенетіндігін тексереді және емтиханда тексеруге келмейтін жалпы етістіктерді қабылдамайды.",
+          options: [
+            {
+              key: "know",
+              ru: "Студент должен знать и понимать основные принципы оценки методического качества курса.",
+              kz: "Студент курстың әдістемелік сапасын бағалаудың негізгі қағидаттарын білуі және түсінуі тиіс.",
+              trap_ru: "Ловушка № 1: глаголы «знать» и «понимать» в ГОСО 2026 и Дублинских дескрипторах считаются неизмеримыми. Как именно на проверке доказать, что студент «понял»?",
+              trap_kz: "№ 1 тұзақ: «білу» және «түсіну» етістіктері МЖМБС 2026 мен Дублин дескрипторларында өлшенбейтін болып саналады. Студенттің «түсінгенін» тексерісте қалай дәлелдейсіз?"
+            },
+            {
+              key: "familiarize",
+              ru: "Ознакомиться с современными подходами к проектированию силлабусов и матриц ИИ.",
+              kz: "Силлабустар мен ЖИ матрицаларын жобалаудың заманауи тәсілдерімен танысу.",
+              trap_ru: "Ловушка № 2: «ознакомиться» — это действие процесса (что читал студент), а не измеримый результат обучения. Аккредитация снимает баллы за подмену результата процессом.",
+              trap_kz: "№ 2 тұзақ: «танысу» — бұл өлшенетін оқыту нәтижесі емес, үдеріс әрекеті. Аккредиттеу нәтижені үдеріспен алмастырғаны үшін балды төмендетеді."
+            },
+            {
+              key: "correct",
+              ru: "Выявляет структурные ошибки в учебном модуле и обосновывает корректировку по матрице критериев.",
+              kz: "Оқу модуліндегі құрылымдық қателерді анықтайды және критерийлер матрицасы бойынша түзетуді негіздейді.",
+              is_correct: true
+            },
+            {
+              key: "retell",
+              ru: "Пересказывает определения педагогических понятий из лекции без опоры на кейс.",
+              kz: "Дәрістегі педагогикалық ұғымдардың анықтамаларын кейске сүйенбей мазмұндап береді.",
+              trap_ru: "Ловушка № 3: воспроизведение определений относится к базовому уровню «Знание/Запоминание», а не к уровню «Анализ».",
+              trap_kz: "№ 3 тұзақ: анықтамаларды қайталап айту «Талдау» деңгейіне емес, бастапқы «Білу/Есте сақтау» деңгейіне жатады."
+            }
+          ],
+          success_ru: "Точно! Глаголы «выявляет» и «обосновывает» задают наблюдаемое действие уровня «Анализ» по Блуму — под такой РО легко строится и ФОС, и рубрика оценивания.",
+          success_kz: "Дәл солай! «Анықтайды» және «негіздейді» етістіктері Блум бойынша «Талдау» деңгейінің бақыланатын әрекетін береді — мұндай ОН-ге БҚҚ мен бағалау рубрикасын құру оңай.",
+          solution_ru: "Эталон для силлабуса ГОСО 2026 (уровень «Анализ»): «Выявляет структурные ошибки в учебном модуле и обосновывает корректировку по матрице критериев». Измеримый глагол действия + конкретный объект + критерий проверки.",
+          solution_kz: "МЖМБС 2026 силлабусы үшін эталон («Талдау» деңгейі): «Оқу модуліндегі құрылымдық қателерді анықтайды және критерийлер матрицасы бойынша түзетуді негіздейді»."
+        },
+        {
+          id: "t2",
+          module_ru: "Модуль 2 · Корпорации и ТБ: расчёт проходного норматива",
+          module_kz: "2-модуль · Корпорациялар мен ҚТ: өту нормативын есептеу",
+          input_mode: "short_input",
+          max_attempts: 2,
+          prompt_ru: "В аттестационном тесте по технике безопасности 20 вопросов. По регламенту тема считается «Освоенной» при результате не ниже 85%. Сколько минимально верных ответов должен дать сотрудник?",
+          prompt_kz: "Қауіпсіздік техникасы бойынша аттестаттау тестінде 20 сұрақ бар. Регламент бойынша тақырып кемінде 85% нәтиже кезінде «Меңгерілді» деп саналады. Қызметкер кемінде неше дұрыс жауап беруі тиіс?",
+          context_ru: "Введите целое число вопросов. Для проверки защиты от опечаток попробуйте сначала ввести «85%» — система поймает формат и НЕ спишет попытку.",
+          context_kz: "Сұрақтардың бүтін санын енгізіңіз. Жаңылыстан қорғауды тексеру үшін алдымен «85%» деп енгізіп көріңіз — жүйе форматты танып, талпынысты есептен шығармайды.",
+          helper_keys: ["15", "16", "17", "18", "85%"],
+          correct_answers: ["17"],
+          format_guards: [
+            {
+              type: "empty",
+              hint_ru: "Поле пустое — введите количество верных ответов из 20 (например, 17). Попытка не списана.",
+              hint_kz: "Өріс бос — 20-ның ішінен дұрыс жауап санын енгізіңіз (мысалы, 17). Талпыныс есептен шығарылмады."
+            },
+            {
+              type: "has_percent",
+              hint_ru: "Вы ввели проценты (%). По заданию нужно указать количество вопросов из 20. Уберите знак «%» и переведите проценты в штуки — попытка не списана.",
+              hint_kz: "Сіз пайыз (%) енгіздіңіз. Тапсырмада 20 сұрақтың ішінен нақты санын көрсету керек. «%» белгісін алып тастап, данаға аударыңыз — талпыныс есептен шығарылмады."
+            },
+            {
+              type: "non_numeric",
+              hint_ru: "Обнаружены буквы или лишние знаки. Введите только одно целое число (например, 17) — попытка не списана.",
+              hint_kz: "Әріптер немесе артық белгілер табылды. Тек бір бүтін сан енгізіңіз (мысалы, 17) — талпыныс есептен шығарылмады."
+            }
+          ],
+          traps: [
+            {
+              match: ["15"],
+              feedback_ru: "Ловушка расчёта (75% вместо 85%): 15 из 20 — это 75% (порог «В работе», допуск к опасным работам ещё закрыт). Проверьте расчёт 20 × 0,85.",
+              feedback_kz: "Есептеу тұзағы (85% орнына 75%): 20-дан 15 — бұл 75% («Жұмыста» шегі, қауіпті жұмыстарға рұқсат әлі жабық). 20 × 0,85 есебін тексеріңіз."
+            },
+            {
+              match: ["16"],
+              feedback_ru: "Ловушка округления вниз: 16 из 20 — это ровно 80%, то есть на 5% ниже норматива допуска 85%. Умножьте 20 на 0,85 без занижения.",
+              feedback_kz: "Төмен қарай дөңгелектеу тұзағы: 20-дан 16 — бұл дәл 80%, яғни 85% рұқсат нормативынан 5%-ға төмен. 20 санын 0,85-ке төмендетпей көбейтіңіз."
+            },
+            {
+              match: ["18", "19", "20"],
+              feedback_ru: "Ловушка завышения порога: 18 из 20 — это уже 90%. По регламенту требуется минимальный порог ровно 85% — проверьте точное значение 20 × 0,85.",
+              feedback_kz: "Шекті асыра бағалау тұзағы: 20-дан 18 — бұл 90%. Регламент бойынша кемінде дәл 85% қажет — 20 × 0,85 нақты мәнін тексеріңіз."
+            },
+            {
+              match: ["85"],
+              feedback_ru: "Ловушка единицы измерения: 85 — это процент, а всего в тесте 20 вопросов. Переведите 85% от 20 в количество вопросов.",
+              feedback_kz: "Өлшем бірлігінің тұзағы: 85 — бұл пайыз, ал тестте барлығы 20 сұрақ бар. 20-ның 85%-ын сұрақ санына аударыңыз."
+            }
+          ],
+          fallback_hint: {
+            ru: "Проверьте долю от 20 вопросов: разделите 20 на 100 и умножьте на 85 (или посчитайте 20 − 15%).",
+            kz: "20 сұрақтың үлесін тексеріңіз: 20-ны 100-ге бөліп, 85-ке көбейтіңіз (немесе 20 − 15% деп есептеңіз)."
+          },
+          success_ru: "Точно: 20 × 0,85 = 17 вопросов. При 17 верных ответах норматив 85% выполнен, и тема на «Табло руководителя» автоматически переходит в статус «Освоено».",
+          success_kz: "Дәл солай: 20 × 0,85 = 17 сұрақ. 17 дұрыс жауап кезінде 85% нормативы орындалып, «Басшы таблосында» тақырып автоматты түрде «Меңгерілді» мәртебесіне өтеді.",
+          solution_ru: "Расчёт: 20 × 85 / 100 = 17 верных ответов. Оставшиеся 3 ошибки — максимально допустимый резерв, при 16 и ниже тема остаётся в зоне отработки.",
+          solution_kz: "Есептеу: 20 × 85 / 100 = 17 дұрыс жауап. Қалған 3 қате — рұқсат етілетін ең жоғары шек, 16 және одан төмен болса тақырып пысықтау аймағында қалады."
+        },
+        {
+          id: "t3",
+          module_ru: "Модуль 3 · Школы и «Ұстаз»: Табло готовности к СОР/аттестации",
+          module_kz: "3-модуль · Мектептер мен «Ұстаз»: БЖБ/аттестаттауға дайындық таблосы",
+          input_mode: "choice",
+          max_attempts: 2,
+          prompt_ru: "Ученик (или слушатель) 3 раза ошибся в одной теме перед СОР. Какое отображение и действие соответствует стандарту гуманной педагогики и нормоконтроля «МЕТОДИКО»?",
+          prompt_kz: "Оқушы (немесе тыңдаушы) БЖБ алдында бір тақырыптан 3 рет қателесті. «МЕТОДИКО» ізгілікті педагогика және нормобақылау стандартына қай әрекет сәйкес келеді?",
+          context_ru: "Речь идёт о статусе в личном кабинете и в отчёте завучу/руководителю за 7 дней до контрольной работы.",
+          context_kz: "Бақылау жұмысына 7 күн қалғанда жеке кабинеттегі және оқу ісі жөніндегі орынбасарға/басшыға арналған есептегі мәртебе туралы сөз болып отыр.",
+          options: [
+            {
+              key: "stuck",
+              ru: "Поставить в табло красный ярлык «Застрял / Неуспевающий» и скрыть разбор ошибок.",
+              kz: "Таблоға «Қалып қойды / Үлгермейтін» деген қызыл белгі қойып, қате талдауын жасыру.",
+              trap_ru: "Ловушка № 1: ярлыки вроде «Застрял» или «Отстающий» вызывают тревогу и отторжение, не объясняя ни ученику, ни педагогу, что именно нужно исправить.",
+              trap_kz: "№ 1 тұзақ: «Қалып қойды» сияқты жапсырмалар нақты нені түзету керегін көрсетпей, тек үрей мен қарсылық тудырады."
+            },
+            {
+              key: "avg",
+              ru: "Вывести только «средний балл по всем предметам» (например, 74%) без разбивки по темам.",
+              kz: "Тақырыптарға бөлмей, тек «барлық пән бойынша орташа балды» (мысалы, 74%) шығару.",
+              trap_ru: "Ловушка № 2: средний балл скрывает провал в конкретной теме. Педагог видит «нормальные 74%», а на СОР падают баллы именно по одной западающей теме.",
+              trap_kz: "№ 2 тұзақ: орташа балл нақты тақырыптағы олқылықты жасырады. Мұғалім «жақсы 74%» көреді, ал БЖБ-да дәл бір тақырыптан ұпай жоғалтады."
+            },
+            {
+              key: "correct",
+              ru: "Присвоить бережный статус «Требует отработки», показать число попыток, лучший % и дать 2-й шаг с эталонным разбором.",
+              kz: "«Пысықтауды қажет етеді» деген ұқыпты мәртебе беріп, талпыныс саны мен үздік %-ды көрсету және эталонды талдаумен 2-қадам беру.",
+              is_correct: true
+            }
+          ],
+          success_ru: "Верно! Статус «Требует отработки» бережёт мотивацию участника и одновременно даёт руководителю точную управленческую картину по темам до даты проверки.",
+          success_kz: "Дұрыс! «Пысықтауды қажет етеді» мәртебесі қатысушының уәжін сақтайды және басшыға тексеріс күніне дейін тақырыптар бойынша нақты басқару көрінісін береді.",
+          solution_ru: "Стандарт «МЕТОДИКО»: матрица из 3 статусов («Освоено» / «В работе» / «Требует отработки»), фиксация числа попыток и лучшего результата плюс точечный обучающий разбор каждой ошибки.",
+          solution_kz: "«МЕТОДИКО» стандарты: 3 мәртебелі матрица («Меңгерілді» / «Жұмыста» / «Пысықтауды қажет етеді»), талпыныс саны мен үздік нәтижені тіркеу және әр қатені дәлме-дәл түсіндіру."
+        }
+      ],
+      dashboard_sample: {
+        metrics_labels: {
+          minutes_ru: "Минут практики за 7 дней",
+          minutes_kz: "7 күндегі тәжірибе минуты",
+          rounds_ru: "Завершено раундов (с вашим демо)",
+          rounds_kz: "Аяқталған раундтар (сіздің демомен)",
+          days_ru: "Активных дней на неделе",
+          days_kz: "Аптадағы белсенді күндер"
+        },
+        base_minutes: 42,
+        base_rounds: 9,
+        active_days: 5,
+        bars_title_ru: "Ритм коротких сессий (10–15 мин в день)",
+        bars_title_kz: "Қысқа сессиялар ырғағы (күніне 10–15 мин)",
+        bars_caption_ru: "Короткие регулярные сессии дают выше усвоение и ноль перегрузки по сравнению с редкими марафонами раз в месяц.",
+        bars_caption_kz: "Айына бір рет болатын ұзақ марафонға қарағанда, күнделікті қысқа сессиялар артық жүктемесіз жоғары нәтиже береді.",
+        daily_bars: [
+          { day_ru: "Пн", day_kz: "Дс", val: 12 },
+          { day_ru: "Вт", day_kz: "Сс", val: 9 },
+          { day_ru: "Ср", day_kz: "Ср", val: 0 },
+          { day_ru: "Чт", day_kz: "Бс", val: 14 },
+          { day_ru: "Пт", day_kz: "Жм", val: 7 },
+          { day_ru: "Сб", day_kz: "Сб", val: 0 },
+          { day_ru: "Вс", day_kz: "Жс", val: 6 }
+        ],
+        countdown: {
+          badge_ru: "Контрольная точка · Обратный отсчёт",
+          badge_kz: "Бақылау нүктесі · Кері санақ",
+          name_ru: "Аттестация / СОР / Допуск к работе",
+          name_kz: "Аттестаттау / БЖБ / Жұмысқа рұқсат",
+          days_left: 7,
+          days_word_ru: "дней до проверки",
+          days_word_kz: "күн тексеріске дейін",
+          progress_ru: "Готовность к нормативу ≥ 85%",
+          progress_kz: "≥ 85% нормативына дайындық"
+        },
+        traffic_title_ru: "Светофорная матрица тем (обновляется в реальном времени)",
+        traffic_title_kz: "Тақырыптар бағдаршамы (нақты уақытта жаңарады)",
+        traffic_sub_ru: "Заполняется на основе ваших ответов во вкладке «Как учится участник» + фоновых тем группы.",
+        traffic_sub_kz: "«Қатысушы қалай оқиды» бөліміндегі жауаптарыңыз + топтың базалық тақырыптары негізінде толтырылады.",
+        status_headers: {
+          mastered_ru: "🟢 Освоено",
+          mastered_kz: "🟢 Меңгерілді",
+          in_progress_ru: "🟠 В работе",
+          in_progress_kz: "🟠 Жұмыста",
+          needs_practice_ru: "🔴 Требует отработки",
+          needs_practice_kz: "🔴 Пысықтауды қажет етеді"
+        },
+        background_topics: [
+          {
+            title_ru: "Паспорт курса и матрица ИКР",
+            title_kz: "Курс паспорты және ТТН матрицасы",
+            status: "mastered",
+            attempts: 1,
+            best: 100
+          },
+          {
+            title_ru: "Регламент работы с возражениями (B2B)",
+            title_kz: "Қарсылықтармен жұмыс регламенті (B2B)",
+            status: "in_progress",
+            attempts: 2,
+            best: 78
+          },
+          {
+            title_ru: "Проверка источников 3–5 лет (IAAR/IQAA)",
+            title_kz: "3–5 жылдық әдебиеттерді тексеру (IAAR/IQAA)",
+            status: "needs_practice",
+            attempts: 3,
+            best: 55
+          }
+        ]
+      }
+    };
+
+    const state = {
+      lang: "ru",
+      tab: "learner",
+      taskIndex: 0,
+      finished: false,
+      tasks: TRAINER_DATA.tasks.map((t) => ({
+        id: t.id,
+        attempts: 0,
+        solved: false,
+        completed: false,
+        best: 0,
+        lastFeedback: null
+      }))
+    };
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-lang-ru").classList.toggle("active", lang === "ru");
+      document.getElementById("btn-lang-kz").classList.toggle("active", lang === "kz");
+      renderAll();
+    }
+
+    function switchRoleTab(tab) {
+      state.tab = tab;
+      document.getElementById("tab-btn-learner").classList.toggle("active", tab === "learner");
+      document.getElementById("tab-btn-leader").classList.toggle("active", tab === "leader");
+      document.getElementById("panel-learner").classList.toggle("active", tab === "learner");
+      document.getElementById("panel-leader").classList.toggle("active", tab === "leader");
+      if (tab === "leader") {
+        renderLeaderDashboard();
+      }
+    }
+
+    function t(obj, key) {
+      return obj[`${key}_${state.lang}`] || obj[key] || "";
+    }
+
+    function renderStaticText() {
+      const m = TRAINER_DATA.meta;
+      document.getElementById("hdr-brand").textContent = t(m, "brand");
+      document.getElementById("hdr-sub").textContent = t(m, "sub");
+      document.getElementById("hdr-article").textContent = t(m, "hdr_article");
+      document.getElementById("hdr-calc").textContent = t(m, "hdr_calc");
+      document.getElementById("hero-badge").textContent = t(m, "hero_badge");
+      document.getElementById("hero-title").textContent = t(m, "title");
+      document.getElementById("hero-desc").textContent = t(m, "desc");
+      document.getElementById("passport-strip").innerHTML = t(m, "passport");
+      document.getElementById("tab-learner-title").textContent = t(m, "tab_learner_title");
+      document.getElementById("tab-learner-sub").textContent = t(m, "tab_learner_sub");
+      document.getElementById("tab-leader-title").textContent = t(m, "tab_leader_title");
+      document.getElementById("tab-leader-sub").textContent = t(m, "tab_leader_sub");
+      document.getElementById("invite-trap").textContent = t(m, "invite");
+      document.getElementById("cta-title").textContent = t(m, "cta_title");
+      document.getElementById("cta-desc").textContent = t(m, "cta_desc");
+      document.getElementById("cta-calc").textContent = t(m, "cta_calc");
+      document.getElementById("cta-spec").textContent = t(m, "cta_spec");
+    }
+
+    function renderLearnerTask() {
+      const ui = TRAINER_DATA.ui;
+      const total = TRAINER_DATA.tasks.length;
+      const taskStage = document.getElementById("task-stage");
+      const finishStage = document.getElementById("finish-stage");
+
+      if (state.finished) {
+        taskStage.style.display = "none";
+        finishStage.style.display = "block";
+        const okCount = state.tasks.filter((s) => s.solved).length;
+        document.getElementById("drill-progress").textContent = `${total} ${t(ui, "of")} ${total}`;
+        document.getElementById("drill-module").textContent = t(ui, "finish_badge");
+        document.getElementById("finish-badge").textContent = t(ui, "finish_badge");
+        document.getElementById("finish-score").textContent = t(ui, "finish_score")
+          .replace("{ok}", okCount)
+          .replace("{total}", total);
+        document.getElementById("finish-desc").textContent = t(ui, "finish_desc");
+        document.getElementById("btn-go-leader").textContent = t(ui, "go_leader");
+        document.getElementById("btn-finish-calc").textContent = t(ui, "finish_calc");
+        document.getElementById("btn-restart").textContent = t(ui, "restart");
+        return;
+      }
+
+      taskStage.style.display = "block";
+      finishStage.style.display = "none";
+
+      const task = TRAINER_DATA.tasks[state.taskIndex];
+      const ts = state.tasks[state.taskIndex];
+
+      document.getElementById("drill-progress").textContent = `${state.taskIndex + 1} ${t(ui, "of")} ${total}`;
+      document.getElementById("drill-module").textContent = t(task, "module");
+      document.getElementById("task-prompt").textContent = t(task, "prompt");
+      document.getElementById("task-context").textContent = t(task, "context");
+
+      const shownAttempt = ts.completed ? ts.attempts : Math.min(ts.attempts + 1, task.max_attempts);
+      document.getElementById("attempt-row").textContent = `${t(ui, "attempt")}: ${shownAttempt} ${t(ui, "of")} ${task.max_attempts}`;
+
+      const area = document.getElementById("interaction-area");
+      area.innerHTML = "";
+
+      if (task.input_mode === "choice") {
+        const list = document.createElement("div");
+        list.className = "choice-list";
+        const letters = ["A", "B", "C", "D"];
+        task.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          if (ts.completed && opt.is_correct) {
+            btn.classList.add("is-correct");
+          } else if (ts.lastFeedback && ts.lastFeedback.selectedKey === opt.key && !opt.is_correct) {
+            btn.classList.add("is-wrong");
+          }
+          btn.disabled = ts.completed;
+          btn.innerHTML = `<span class="choice-letter">${letters[idx]}</span><span>${opt[state.lang]}</span>`;
+          btn.onclick = () => submitChoice(opt.key);
+          list.appendChild(btn);
+        });
+        area.appendChild(list);
+      } else {
+        const wrap = document.createElement("div");
+        wrap.className = "short-input-wrap";
+
+        const row = document.createElement("div");
+        row.className = "input-row";
+
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.id = "short-answer-input";
+        inp.className = "drill-input";
+        inp.placeholder = t(ui, "input_ph");
+        inp.disabled = ts.completed;
+        if (ts.lastFeedback && ts.lastFeedback.rawInput !== undefined) {
+          inp.value = ts.lastFeedback.rawInput;
+        }
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !ts.completed) {
+            submitShortInput();
+          }
+        });
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-primary";
+        btn.textContent = t(ui, "check_btn");
+        btn.disabled = ts.completed;
+        btn.onclick = submitShortInput;
+
+        row.appendChild(inp);
+        row.appendChild(btn);
+        wrap.appendChild(row);
+
+        const helpers = document.createElement("div");
+        helpers.className = "helper-keys";
+        const lbl = document.createElement("span");
+        lbl.className = "helper-label";
+        lbl.textContent = t(ui, "helper_lbl");
+        helpers.appendChild(lbl);
+
+        task.helper_keys.forEach((k) => {
+          const hk = document.createElement("button");
+          hk.type = "button";
+          hk.className = "helper-key";
+          hk.textContent = k;
+          hk.disabled = ts.completed;
+          hk.onclick = () => {
+            const field = document.getElementById("short-answer-input");
+            if (field && !field.disabled) {
+              field.value = k;
+              field.focus();
+            }
+          };
+          helpers.appendChild(hk);
+        });
+        wrap.appendChild(helpers);
+        area.appendChild(wrap);
+      }
+
+      renderFeedback();
+    }
+
+    function renderFeedback() {
+      const ui = TRAINER_DATA.ui;
+      const task = TRAINER_DATA.tasks[state.taskIndex];
+      const ts = state.tasks[state.taskIndex];
+      const box = document.getElementById("feedback-box");
+      const titleEl = document.getElementById("feedback-title");
+      const textEl = document.getElementById("feedback-text");
+      const solEl = document.getElementById("solution-block");
+      const nextRow = document.getElementById("next-row");
+      const nextBtn = document.getElementById("btn-next-task");
+
+      if (!ts.lastFeedback) {
+        box.className = "feedback-box";
+        solEl.style.display = "none";
+        nextRow.style.display = "none";
+        return;
+      }
+
+      const fb = ts.lastFeedback;
+      box.className = `feedback-box show ${fb.kind}`;
+
+      if (fb.kind === "success") {
+        titleEl.textContent = t(ui, "solved_title");
+        textEl.textContent = t(task, "success");
+        solEl.style.display = "none";
+      } else if (fb.kind === "guard") {
+        titleEl.textContent = t(ui, "guard_title");
+        textEl.textContent = fb.guard[`hint_${state.lang}`];
+        solEl.style.display = "none";
+      } else if (fb.kind === "trap") {
+        titleEl.textContent = t(ui, "trap_title");
+        textEl.textContent = fb.message[state.lang];
+        solEl.style.display = "none";
+      } else if (fb.kind === "solution") {
+        titleEl.textContent = t(ui, "solution_title");
+        textEl.textContent = fb.message[state.lang];
+        solEl.style.display = "block";
+        solEl.innerHTML = `<strong>${t(ui, "solution_lbl")}</strong> ${t(task, "solution")}`;
+      }
+
+      if (ts.completed) {
+        nextRow.style.display = "flex";
+        const isLast = state.taskIndex === TRAINER_DATA.tasks.length - 1;
+        nextBtn.textContent = isLast ? t(ui, "finish_btn") : t(ui, "next");
+      } else {
+        nextRow.style.display = "none";
+      }
+    }
+
+    function submitChoice(selectedKey) {
+      const task = TRAINER_DATA.tasks[state.taskIndex];
+      const ts = state.tasks[state.taskIndex];
+      if (ts.completed) return;
+
+      const opt = task.options.find((o) => o.key === selectedKey);
+      if (!opt) return;
+
+      ts.attempts += 1;
+      if (opt.is_correct) {
+        ts.solved = true;
+        ts.completed = true;
+        ts.best = ts.attempts === 1 ? 100 : 85;
+        ts.lastFeedback = { kind: "success", selectedKey };
+      } else {
+        const msg = { ru: opt.trap_ru, kz: opt.trap_kz };
+        if (ts.attempts >= task.max_attempts) {
+          ts.completed = true;
+          ts.best = Math.max(ts.best, 45);
+          ts.lastFeedback = { kind: "solution", selectedKey, message: msg };
+        } else {
+          ts.best = Math.max(ts.best, 50);
+          ts.lastFeedback = { kind: "trap", selectedKey, message: msg };
+        }
+      }
+
+      renderLearnerTask();
+    }
+
+    function submitShortInput() {
+      const task = TRAINER_DATA.tasks[state.taskIndex];
+      const ts = state.tasks[state.taskIndex];
+      if (ts.completed) return;
+
+      const field = document.getElementById("short-answer-input");
+      const raw = (field ? field.value : "").trim();
+
+      if (!raw) {
+        const guard = task.format_guards.find((g) => g.type === "empty");
+        ts.lastFeedback = { kind: "guard", guard, rawInput: raw };
+        renderLearnerTask();
+        return;
+      }
+
+      if (raw.includes("%")) {
+        const guard = task.format_guards.find((g) => g.type === "has_percent");
+        ts.lastFeedback = { kind: "guard", guard, rawInput: raw };
+        renderLearnerTask();
+        return;
+      }
+
+      const normalized = raw.replace(/\s+/g, "").replace(",", ".");
+      if (!/^\d+(\.\d+)?$/.test(normalized)) {
+        const guard = task.format_guards.find((g) => g.type === "non_numeric");
+        ts.lastFeedback = { kind: "guard", guard, rawInput: raw };
+        renderLearnerTask();
+        return;
+      }
+
+      ts.attempts += 1;
+      if (task.correct_answers.includes(normalized)) {
+        ts.solved = true;
+        ts.completed = true;
+        ts.best = ts.attempts === 1 ? 100 : 90;
+        ts.lastFeedback = { kind: "success", rawInput: raw };
+        renderLearnerTask();
+        return;
+      }
+
+      const trap = task.traps.find((tr) => tr.match.includes(normalized));
+      const msg = trap
+        ? { ru: trap.feedback_ru, kz: trap.feedback_kz }
+        : task.fallback_hint;
+
+      if (ts.attempts >= task.max_attempts) {
+        ts.completed = true;
+        ts.best = Math.max(ts.best, 40);
+        ts.lastFeedback = { kind: "solution", message: msg, rawInput: raw };
+      } else {
+        ts.best = Math.max(ts.best, 55);
+        ts.lastFeedback = { kind: "trap", message: msg, rawInput: raw };
+      }
+
+      renderLearnerTask();
+    }
+
+    function nextTask() {
+      if (state.taskIndex < TRAINER_DATA.tasks.length - 1) {
+        state.taskIndex += 1;
+      } else {
+        state.finished = true;
+      }
+      renderLearnerTask();
+    }
+
+    function restartDrill() {
+      state.taskIndex = 0;
+      state.finished = false;
+      state.tasks = TRAINER_DATA.tasks.map((t) => ({
+        id: t.id,
+        attempts: 0,
+        solved: false,
+        completed: false,
+        best: 0,
+        lastFeedback: null
+      }));
+      renderLearnerTask();
+    }
+
+    function renderLeaderDashboard() {
+      const ds = TRAINER_DATA.dashboard_sample;
+      const doneCount = state.tasks.filter((s) => s.completed).length;
+      const solvedCount = state.tasks.filter((s) => s.solved).length;
+      const totalAttempts = state.tasks.reduce((acc, s) => acc + s.attempts, 0);
+
+      const liveMinutes = ds.base_minutes + totalAttempts * 2;
+      const liveRounds = ds.base_rounds + doneCount;
+
+      const metricsGrid = document.getElementById("metrics-grid");
+      metricsGrid.innerHTML = `
+        <div class="metric-card">
+          <div class="metric-val">${liveMinutes}</div>
+          <div class="metric-lbl">${t(ds.metrics_labels, "minutes")}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">${liveRounds}</div>
+          <div class="metric-lbl">${t(ds.metrics_labels, "rounds")}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">${ds.active_days} / 7</div>
+          <div class="metric-lbl">${t(ds.metrics_labels, "days")}</div>
+        </div>
+      `;
+
+      document.getElementById("bars-title").textContent = t(ds, "bars_title");
+      document.getElementById("bars-caption").textContent = t(ds, "bars_caption");
+
+      const barsWrap = document.getElementById("bars-wrap");
+      const maxBar = Math.max(...ds.daily_bars.map((b) => b.val), 15);
+      barsWrap.innerHTML = ds.daily_bars.map((b, idx) => {
+        const extra = idx === ds.daily_bars.length - 1 ? totalAttempts * 2 : 0;
+        const val = b.val + extra;
+        const h = val === 0 ? 6 : Math.max(14, Math.round((val / (maxBar + 4)) * 96));
+        return `
+          <div class="bar-col">
+            <div class="bar-fill" style="height:${h}px;" title="${val} мин"></div>
+            <div class="bar-day">${t(b, "day")}</div>
+          </div>
+        `;
+      }).join("");
+
+      const allTopics = [
+        ...TRAINER_DATA.tasks.map((task, i) => {
+          const ts = state.tasks[i];
+          let status = "in_progress";
+          if (ts.solved) status = "mastered";
+          else if (ts.completed && !ts.solved) status = "needs_practice";
+          else if (ts.attempts > 0) status = "in_progress";
+          return {
+            title_ru: task.module_ru,
+            title_kz: task.module_kz,
+            status,
+            attempts: ts.attempts,
+            best: ts.best
+          };
+        }),
+        ...ds.background_topics
+      ];
+
+      const masteredList = allTopics.filter((x) => x.status === "mastered");
+      const inProgressList = allTopics.filter((x) => x.status === "in_progress");
+      const needsList = allTopics.filter((x) => x.status === "needs_practice");
+
+      const readinessPct = Math.round((masteredList.length / allTopics.length) * 100);
+      const cd = ds.countdown;
+      document.getElementById("countdown-box").innerHTML = `
+        <div>
+          <div style="font-size:11.5px; color:var(--gold); font-weight:800; text-transform:uppercase; margin-bottom:6px;">${t(cd, "badge")}</div>
+          <div style="font-size:16px; font-weight:700; margin-bottom:10px;">${t(cd, "name")}</div>
+          <div class="countdown-days">${cd.days_left}</div>
+          <div style="font-size:13px; color:#cbd5e1;">${t(cd, "days_word")}</div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#e2e8f0; margin-bottom:6px;">
+            <span>${t(cd, "progress")}</span>
+            <strong>${masteredList.length} / ${allTopics.length} (${readinessPct}%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${readinessPct}%;"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("traffic-title").textContent = t(ds, "traffic_title");
+      document.getElementById("traffic-sub").textContent = t(ds, "traffic_sub");
+
+      const attemptsWord = state.lang === "ru" ? "Попыток" : "Талпыныс";
+      const bestWord = state.lang === "ru" ? "Лучший" : "Үздік";
+      const emptyWord = state.lang === "ru" ? "Пока нет тем в этом статусе" : "Бұл мәртебеде тақырыптар жоқ";
+
+      const renderCol = (items, headerKey, cls) => `
+        <div class="traffic-col ${cls}">
+          <div class="traffic-title">
+            <span>${t(ds.status_headers, headerKey)}</span>
+            <span>${items.length}</span>
+          </div>
+          ${items.length === 0 ? `<div class="traffic-item"><div class="traffic-meta">${emptyWord}</div></div>` : items.map((item) => `
+            <div class="traffic-item">
+              <strong>${t(item, "title")}</strong>
+              <div class="traffic-meta">${attemptsWord}: ${item.attempts} · ${bestWord}: ${item.best}%</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("traffic-grid").innerHTML =
+        renderCol(masteredList, "mastered", "green") +
+        renderCol(inProgressList, "in_progress", "amber") +
+        renderCol(needsList, "needs_practice", "red");
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderLearnerTask();
+      if (state.tab === "leader") {
+        renderLeaderDashboard();
+      }
+    }
+
+    renderAll();
+  </script>
+
+  <noscript><div><img src="https://mc.yandex.ru/watch/114214137" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</body>
+</html>

@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Культура командования и 6-мес. адаптация — Образец ТОО «Метод и Ко»</title>
+<style>
+  :root {
+    --navy-dark: #132030;
+    --navy: #1B365D;
+    --navy-soft: #284874;
+    --gold: #C5A059;
+    --gold-light: #E8CA8C;
+    --gold-bg: #FCF9F2;
+    --gold-border: #E5D1A7;
+    --bg: #F3F5F8;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #55657B;
+    --border: #D9E1EC;
+    --green: #166534;
+    --green-bg: #ECFDF3;
+    --green-border: #A7F3D0;
+    --amber: #92400E;
+    --amber-bg: #FFFBEB;
+    --amber-border: #FDE68A;
+    --red: #991B1B;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(19, 32, 48, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.48;
+    font-size: 15px;
+    padding-bottom: 84px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    overflow-x: hidden;
+  }
+
+  /* TOP HEADER */
+  .top-header {
+    background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: #FFFFFF;
+    padding: 16px 16px 14px 16px;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-left > div {
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(197,160,89,0.5);
+    border-radius: 8px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+
+  .brand-org {
+    font-size: 11px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    color: #CBD5E1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(232,202,140,0.45);
+    border-radius: 8px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--navy-dark);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--navy-dark);
+    background: var(--gold-light);
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 7px;
+  }
+
+  .hero-title {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.24;
+    margin-bottom: 6px;
+    color: #FFFFFF;
+  }
+
+  .hero-desc {
+    font-size: 13px;
+    color: #D7E0EC;
+    line-height: 1.42;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .meta-pill {
+    font-size: 11px;
+    color: #E2E8F0;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    padding: 14px 14px 20px 14px;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-intro {
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    color: #3B3222;
+    margin-bottom: 14px;
+  }
+
+  .section-intro b {
+    color: var(--navy-dark);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* MODULE ACCORDION (TAB 1) */
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .module-card.gold-accent {
+    border-left-color: var(--gold);
+  }
+
+  .module-head {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 13px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mod-weeks {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #EBF1F8;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+
+  .module-card.gold-accent .mod-weeks {
+    background: #FBF3E4;
+    color: #8A6520;
+  }
+
+  .mod-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    line-height: 1.28;
+  }
+
+  .mod-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .chevron {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #F1F5F9;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .module-card.open .chevron {
+    transform: rotate(180deg);
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .module-body {
+    display: none;
+    padding: 0 14px 14px 14px;
+    border-top: 1px solid #EEF2F6;
+    font-size: 13.5px;
+  }
+
+  .module-card.open .module-body {
+    display: block;
+  }
+
+  .dual-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .mini-pane {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .mini-pane .mp-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .kpi-chip {
+    margin-top: 9px;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* 30-DAY TIMELINE */
+  .days-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .day-tile {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 12.5px;
+  }
+
+  .day-tile b {
+    display: block;
+    color: var(--navy-dark);
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  /* FLAGS (TAB 2) */
+  .flag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .flag-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .flag-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 12px 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .flag-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    color: var(--red);
+    font-weight: 800;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .flag-head-text {
+    flex: 1;
+  }
+
+  .flag-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.25;
+  }
+
+  .flag-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .flag-detail {
+    display: none;
+    padding: 0 13px 13px 13px;
+    border-top: 1px solid #F1F5F9;
+    font-size: 13.2px;
+  }
+
+  .flag-item.open .flag-detail {
+    display: block;
+  }
+
+  .flag-item.open .chevron {
+    transform: rotate(180deg);
+    background: var(--navy);
+    color: #FFF;
+  }
+
+  .proto-step {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .proto-do {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+  .proto-do b { color: var(--green); }
+
+  .proto-dont {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+  .proto-dont b { color: var(--red); }
+
+  .proto-report {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+  }
+  .proto-report b { color: #1E40AF; }
+
+  /* GREEN INK COMPARISON */
+  .compare-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .cmp-bad {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .cmp-good {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .formula-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+  }
+
+  .f-pill {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+
+  /* CASES SIMULATOR (TAB 3) */
+  .case-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .case-tab-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 9px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.16s ease;
+  }
+
+  .case-tab-btn.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+
+  .case-tab-btn.solved {
+    border-color: #22C55E;
+  }
+
+  .case-scenario {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all 0.15s ease;
+    line-height: 1.4;
+  }
+
+  .opt-btn:active {
+    transform: scale(0.99);
+  }
+
+  .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #EEF2F7;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .opt-btn.picked-good {
+    background: var(--green-bg);
+    border-color: #22C55E;
+  }
+  .opt-btn.picked-good .opt-letter {
+    background: #16A34A;
+    color: #FFF;
+  }
+
+  .opt-btn.picked-bad {
+    background: var(--red-bg);
+    border-color: #EF4444;
+  }
+  .opt-btn.picked-bad .opt-letter {
+    background: #DC2626;
+    color: #FFF;
+  }
+
+  .opt-btn.picked-warn {
+    background: var(--amber-bg);
+    border-color: #F59E0B;
+  }
+  .opt-btn.picked-warn .opt-letter {
+    background: #D97706;
+    color: #FFF;
+  }
+
+  .feedback-box {
+    display: none;
+    border-radius: 11px;
+    padding: 12px 13px;
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .fb-good { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .fb-bad { background: var(--red-bg); border: 1px solid var(--red-border); }
+  .fb-warn { background: var(--amber-bg); border: 1px solid var(--amber-border); }
+
+  .phrase-quote {
+    margin-top: 9px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-left: 3.5px solid var(--gold);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: var(--navy-dark);
+  }
+
+  /* IABK CALCULATOR (TAB 4) */
+  .preset-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .preset-btn {
+    flex: 1;
+    border: 1px solid var(--navy);
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .preset-btn.primary {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .score-banner {
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1.5px solid var(--green-border);
+    background: var(--green-bg);
+  }
+
+  .score-banner.warn {
+    border-color: var(--amber-border);
+    background: var(--amber-bg);
+  }
+
+  .score-banner.risk {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+  }
+
+  .score-big {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--green);
+  }
+
+  .score-banner.warn .score-big { color: var(--amber); }
+  .score-banner.risk .score-big { color: var(--red); }
+
+  .score-status {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy-dark);
+  }
+
+  .score-note {
+    font-size: 12.2px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .slider-row {
+    margin-bottom: 12px;
+  }
+
+  .slider-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .slider-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+
+  .slider-val {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+
+  .slider-target {
+    font-size: 11.2px;
+    color: var(--muted);
+  }
+
+  .rec-list {
+    padding-left: 17px;
+    font-size: 13.2px;
+    margin-top: 6px;
+  }
+
+  .rec-list li {
+    margin-bottom: 5px;
+  }
+
+  /* FOOTER STRIP INSIDE CONTENT */
+  .org-footer {
+    margin-top: 16px;
+    background: var(--navy-dark);
+    color: #CBD5E1;
+    border-radius: 12px;
+    border-top: 2.5px solid var(--gold);
+    padding: 13px 14px;
+    font-size: 12.2px;
+    line-height: 1.48;
+  }
+
+  .org-footer .of-title {
+    color: var(--gold-light);
+    font-weight: 800;
+    font-size: 13.2px;
+    margin-bottom: 3px;
+  }
+
+  .org-footer a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  /* STICKY BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(19, 32, 48, 0.08);
+    z-index: 100;
+  }
+
+  .bottom-nav-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px 8px 4px;
+  }
+
+  .nav-item {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    color: #64748B;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.15s ease;
+  }
+
+  .nav-item .nav-ico {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .nav-item.active {
+    color: var(--navy-dark);
+    background: #EEF3F9;
+  }
+
+  .nav-item.active .nav-lbl {
+    color: var(--navy);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="brand-row">
+      <div class="brand-left">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDgAAAQ4CAYAAADsEGyPAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDkuMS1jMDAxIDc5LmE4ZDQ3NTM0OSwgMjAyMy8wMy8yMy0xMzowNTo0NSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI0LjcgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjQ2NEJBQzBEOTlCMDExRUVBNzY2RTNBRTI1ODg1NUVBIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjQ2NEJBQzBFOTlCMDExRUVBNzY2RTNBRTI1ODg1NUVBIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6NDY0QkFDMEI5OUIwMTFFRUE3NjZFM0FFMjU4ODU1RUEiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6NDY0QkFDMEM5OUIwMTFFRUE3NjZFM0FFMjU4ODU1RUEiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6hrm28AAC8mklEQVR42uzdCbitY9k48Pd0zPOsyBDaUQgpxFfaxhAVqShJNKlPn3ahiFJIuzQomiQZKkoSomxDiJCpDLuMkVnmmfO/n2st/yTHed611977fdb6/a7rvt7Dedbae93vs9dZ973f93mmTJs2rQIAAAAo2YukAAAAACidBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAAAMXT4AAAAACKp8EBAAAAFE+DAwAAACieBgcAAABQPA0OAAAAoHgaHAAAAEDxNDgAAACA4mlwAAAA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PIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIC8PwEGAB8Zr3HFPA8KAAAAAElFTkSuQmCC" alt="МЕТОДИКО" class="brand-logo">
+        <div>
+          <div class="brand-org">ТОО «Метод и Ко» • МЕТОДИКО</div>
+          <div class="brand-sub" data-i18n="brand_sub">Демо-образец пилота № 3 • БИН 231140018015</div>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Язык">
+        <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">РУС</button>
+        <button class="lang-btn" id="btn-kz" onclick="setLang('kz')">ҚАЗ</button>
+      </div>
+    </div>
+
+    <div class="hero-badge" data-i18n="hero_badge">ПИЛОТ № 3 • ОТКРЫТЫЙ КОНТУР (БЕЗ ДСП)</div>
+    <h1 class="hero-title" data-i18n="hero_title">Культура командования и 6-месячная адаптация новобранцев</h1>
+    <p class="hero-desc" data-i18n="hero_desc">Интерактивный мобильный фрагмент методического стандарта: 24-недельный цикл, «Sarbaz 2.0», 8 «красных флагов» дезадаптации, тренажёр сержанта и пульс-индекс климата ИАБК.</p>
+
+    <div class="meta-pills">
+      <span class="meta-pill" data-i18n="pill_1">Поручения от 21.10 и 30.11.2026</span>
+      <span class="meta-pill" data-i18n="pill_2">Работает офлайн • ҚАЗ / РУС</span>
+      <span class="meta-pill" data-i18n="pill_3">Запуск за 4–5 недель</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ================= TAB 1: ARCHITECTURE ================= -->
+    <section id="tab-arch" class="tab-panel active">
+      <div class="section-intro" data-i18n="intro_arch">
+        <b>Суть стандарта:</b> объединяем адаптацию первых 30 дней, образовательный трек «Sarbaz 2.0», современную технологическую базу и практическое наставничество сержантов в <b>единый 24-недельный календарь</b>. Нажмите на любой модуль, чтобы увидеть двухконтурную связку «Новобранец ↔ Наставник».
+      </div>
+
+      <div id="modules-container"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="card30_title">🧭 Памятка новобранца «Карта первых 30 дней»</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:6px;" data-i18n="card30_desc">
+          Выдаётся каждому новобранцу в день прибытия — снимает страх неизвестности и заменяет «негласные правила» прозрачным стандартом:
+        </p>
+        <div class="days-grid" id="days30-container"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: 8 RED FLAGS ================= -->
+    <section id="tab-flags" class="tab-panel">
+      <div class="section-intro" data-i18n="intro_flags">
+        <b>Карманная карточка сержанта-инструктора:</b> 8 ранних маркеров дезадаптации и скрытого давления. Нажмите на любой сигнал, чтобы открыть <b>чёткий протокол действий за 24 часа</b>.
+      </div>
+
+      <div class="flag-list" id="flags-container"></div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-title" data-i18n="green_ink_title">✍️ Алгоритм разбора «Зелёные чернила»</div>
+        <p style="font-size:13px;color:var(--muted);" data-i18n="green_ink_desc">
+          Высокая воинская требовательность без унижения человеческого достоинства — формула обратной связи для сержантов-наставников:
+        </p>
+        <div class="formula-pills" id="formula-container"></div>
+        <div class="compare-box" id="compare-container"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CASES SIMULATOR ================= -->
+    <section id="tab-cases" class="tab-panel">
+      <div class="section-intro" data-i18n="intro_cases">
+        <b>Тренажёр «Культура командования»:</b> 3 типовые ситуации из полного сборника (12 кейсов). Выберите решение сержанта-инструктора — система сразу покажет управленческие последствия и готовую точную фразу.
+      </div>
+
+      <div class="case-tabs" id="case-tabs"></div>
+
+      <div class="card" id="case-card">
+        <div class="card-title" id="case-title"></div>
+        <div class="case-scenario" id="case-scenario"></div>
+        <div id="case-options"></div>
+        <div class="feedback-box" id="case-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: IABK CALCULATOR ================= -->
+    <section id="tab-iabk" class="tab-panel">
+      <div class="section-intro" data-i18n="intro_iabk">
+        <b>Индекс адаптации и безопасности коллектива (ИАБК):</b> инструмент объективного пульс-мониторинга на контрольных точках (недели 2, 6, 12, 18, 24). Подвигайте ползунки или нажмите готовый пример ниже.
+      </div>
+
+      <div class="preset-row">
+        <button class="preset-btn" onclick="applyPreset('risk')" data-i18n="preset_risk">⚠️ Пример: 2-я нед. (риск)</button>
+        <button class="preset-btn primary" onclick="applyPreset('good')" data-i18n="preset_good">✅ Пример: 12-я нед. (норма)</button>
+      </div>
+
+      <div class="score-banner" id="score-banner">
+        <div>
+          <div class="score-status" id="score-status">—</div>
+          <div class="score-note" id="score-note">—</div>
+        </div>
+        <div class="score-big" id="score-big">0%</div>
+      </div>
+
+      <div class="card" id="sliders-container"></div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="rec_title">📋 Автоматический фокус для командира</div>
+        <ul class="rec-list" id="rec-list"></ul>
+      </div>
+    </section>
+
+    <!-- OFFICIAL ORG FOOTER -->
+    <div class="org-footer">
+      <div class="of-title">ТОО «Метод и Ко» (бренд «МЕТОДИКО») • БИН 231140018015</div>
+      <div data-i18n="footer_note">
+        Показательный фрагмент авторской методики (оформляется в Госреестре НИИС). Полный двуязычный комплект (ҚАЗ / РУС) разрабатывается за 4–5 недель без привязки к иностранному ПО и работает на бумаге, в <i>Askeri Ziyat</i>, <i>Platonus</i> и <i>Moodle</i>.
+      </div>
+      <div style="margin-top:6px;">
+        <span data-i18n="footer_dir">Директор: Коденцева Наталья Михайловна</span> • <a href="tel:+77000773566">+7 (700) 077-35-66</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- STICKY BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Разделы образца">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="arch" onclick="switchTab('arch')">
+        <span class="nav-ico">🗂️</span>
+        <span class="nav-lbl" data-i18n="nav_arch">Каркас</span>
+      </button>
+      <button class="nav-item" data-tab="flags" onclick="switchTab('flags')">
+        <span class="nav-ico">🚩</span>
+        <span class="nav-lbl" data-i18n="nav_flags">8 флагов</span>
+      </button>
+      <button class="nav-item" data-tab="cases" onclick="switchTab('cases')">
+        <span class="nav-ico">🎯</span>
+        <span class="nav-lbl" data-i18n="nav_cases">Кейсы</span>
+      </button>
+      <button class="nav-item" data-tab="iabk" onclick="switchTab('iabk')">
+        <span class="nav-ico">📊</span>
+        <span class="nav-lbl" data-i18n="nav_iabk">Индекс ИАБК</span>
+      </button>
+    </div>
+  </nav>
+
+</div>
+
+<script>
+let currentLang = 'ru';
+let currentTab = 'arch';
+let currentCaseIdx = 0;
+let solvedCases = {};
+
+const I18N = {
+  ru: {
+    brand_sub: 'Демо-образец пилота № 3 • БИН 231140018015',
+    hero_badge: 'ПИЛОТ № 3 • ОТКРЫТЫЙ КОНТУР (БЕЗ ДСП)',
+    hero_title: 'Культура командования и 6-месячная адаптация новобранцев',
+    hero_desc: 'Интерактивный мобильный фрагмент методического стандарта: 24-недельный цикл, «Sarbaz 2.0», 8 «красных флагов» дезадаптации, тренажёр сержанта и пульс-индекс климата ИАБК.',
+    pill_1: 'Поручения от 21.10 и 30.11.2026',
+    pill_2: 'Работает офлайн • ҚАЗ / РУС',
+    pill_3: 'Запуск за 4–5 недель',
+    nav_arch: 'Каркас',
+    nav_flags: '8 флагов',
+    nav_cases: 'Кейсы',
+    nav_iabk: 'Индекс ИАБК',
+    intro_arch: '<b>Суть стандарта:</b> объединяем адаптацию первых 30 дней, образовательный трек «Sarbaz 2.0», современную технологическую базу и практическое наставничество сержантов в <b>единый 24-недельный календарь</b>. Нажмите на любой модуль, чтобы увидеть двухконтурную связку «Новобранец ↔ Наставник».',
+    card30_title: '🧭 Памятка новобранца «Карта первых 30 дней»',
+    card30_desc: 'Выдаётся каждому новобранцу в день прибытия — снимает страх неизвестности и заменяет «негласные правила» прозрачным стандартом:',
+    intro_flags: '<b>Карманная карточка сержанта-инструктора:</b> 8 ранних маркеров дезадаптации и скрытого давления. Нажмите на любой сигнал, чтобы открыть <b>чёткий протокол действий за 24 часа</b>.',
+    green_ink_title: '✍️ Алгоритм разбора «Зелёные чернила»',
+    green_ink_desc: 'Высокая воинская требовательность без унижения человеческого достоинства — формула обратной связи для сержантов-наставников:',
+    intro_cases: '<b>Тренажёр «Культура командования»:</b> 3 типовые ситуации из полного сборника (12 кейсов). Выберите решение сержанта-инструктора — система сразу покажет управленческие последствия и готовую точную фразу.',
+    intro_iabk: '<b>Индекс адаптации и безопасности коллектива (ИАБК):</b> инструмент объективного пульс-мониторинга на контрольных точках (недели 2, 6, 12, 18, 24). Подвигайте ползунки или нажмите готовый пример ниже.',
+    preset_risk: '⚠️ Пример: 2-я нед. (риск)',
+    preset_good: '✅ Пример: 12-я нед. (норма)',
+    rec_title: '📋 Автоматический фокус для командира',
+    footer_note: 'Показательный фрагмент авторской методики (оформляется в Госреестре НИИС). Полный двуязычный комплект (ҚАЗ / РУС) разрабатывается за 4–5 недель без привязки к иностранному ПО и работает на бумаге, в <i>Askeri Ziyat</i>, <i>Platonus</i> и <i>Moodle</i>.',
+    footer_dir: 'Директор: Коденцева Наталья Михайловна',
+    lbl_recruit: '👤 Контур новобранца',
+    lbl_mentor: '🎖️ Контур сержанта-наставника',
+    lbl_kpi: '🎯 Контрольный результат:',
+    lbl_do: '✅ Сделать в первые 24 часа:',
+    lbl_dont: '⛔ Категорически НЕ делать:',
+    lbl_report: '📌 Кому и как доложить:',
+    lbl_phrase: '💬 Эталонная фраза наставника («Зелёные чернила»):',
+    case_prefix: 'Кейс',
+    target_prefix: 'Ориентир стандарта:',
+    status_green: '🟢 Стабильный и безопасный климат',
+    note_green: 'Коллектив адаптирован, риски конфликтов под контролем. Плановый режим мониторинга.',
+    status_warn: '🟡 Требуется точечное внимание наставников',
+    note_warn: 'Есть просадка по отдельным показателям — нужен профилактический разбор до следующей контрольной точки.',
+    status_risk: '🔴 Зона повышенного риска (протокол 24 ч)',
+    note_risk: 'Требуется немедленная диагностика микроклимата с участием офицера-воспитателя и психолога.'
+  },
+  kz: {
+    brand_sub: '№ 3 пилоттың демо-үлгісі • БСН 231140018015',
+    hero_badge: '№ 3 ПИЛОТ • АШЫҚ КОНТУР (ҚБП-СЫЗ)',
+    hero_title: 'Командирлік мәдениет және жас сарбаздарды 6 айлық бейімдеу',
+    hero_desc: 'Әдістемелік стандарттың мобильді үлгісі: 24 апталық цикл, «Sarbaz 2.0», дезадаптацияның 8 «қызыл жалауы», сержант тренажері және ИАБК климат индексі.',
+    pill_1: '21.10 және 30.11.2026 тапсырмалары',
+    pill_2: 'Офлайн жұмыс • ҚАЗ / РУС',
+    pill_3: '4–5 аптада іске қосу',
+    nav_arch: 'Қаңқа',
+    nav_flags: '8 белгі',
+    nav_cases: 'Кейстер',
+    nav_iabk: 'ИАБК индексі',
+    intro_arch: '<b>Стандарттың мәні:</b> алғашқы 30 күндік бейімдеуді, «Sarbaz 2.0» білім трегін, заманауи технологиялық базаны және сержанттық тәлімгерлікті <b>бірыңғай 24 апталық күнтізбеге</b> біріктіреміз. Кез келген модульді басып, «Жас сарбаз ↔ Тәлімгер» байланысын көріңіз.',
+    card30_title: '🧭 Жас сарбаз жадынамасы «Алғашқы 30 күн картасы»',
+    card30_desc: 'Келген күні әр сарбазға беріледі — белгісіздік қорқынышын жойып, «бейресми ережелердің» орнына ашық стандарт орнатады:',
+    intro_flags: '<b>Сержант-нұсқаушының қалта картасы:</b> дезадаптация мен жасырын қысымның 8 ерте белгісі. Кез келген белгіні басып, <b>24 сағаттық нақты іс-қимыл хаттамасын</b> ашыңыз.',
+    green_ink_title: '✍️ «Жасыл сия» талдау алгоритмі',
+    green_ink_desc: 'Адамның ар-намысын қорламай, жоғары әскери талап қою — сержант-тәлімгерлерге арналған кері байланыс формуласы:',
+    intro_cases: '<b>«Командирлік мәдениет» тренажері:</b> толық жинақтан (12 кейс) 3 типтік жағдай. Сержант-нұсқаушының шешімін таңдаңыз — жүйе салдарын және нақты сөз үлгісін көрсетеді.',
+    intro_iabk: '<b>Ұжымның бейімделу және қауіпсіздік индексі (ИАБК):</b> бақылау нүктелеріндегі (2, 6, 12, 18, 24-апта) пульс-мониторинг құралы. Жүгірткілерді жылжытыңыз немесе дайын мысалды басыңыз.',
+    preset_risk: '⚠️ Мысал: 2-апта (қауіп)',
+    preset_good: '✅ Мысал: 12-апта (қалыпты)',
+    rec_title: '📋 Командир назарына автоматты ұсыныстар',
+    footer_note: 'Авторлық әдістеменің көрнекі үлгісі (ҰЗМИ Мемтізілімінде тіркеледі). Толық екі тілді жинақ (ҚАЗ / РУС) 4–5 аптада әзірленеді, шетелдік БҚ-ға тәуелсіз — қағазда, <i>Askeri Ziyat</i>, <i>Platonus</i> және <i>Moodle</i>-да жұмыс істейді.',
+    footer_dir: 'Директор: Коденцева Наталья Михайловна',
+    lbl_recruit: '👤 Жас сарбаз контуры',
+    lbl_mentor: '🎖️ Сержант-тәлімгер контуры',
+    lbl_kpi: '🎯 Бақылау нәтижесі:',
+    lbl_do: '✅ Алғашқы 24 сағатта не істеу керек:',
+    lbl_dont: '⛔ МҮЛДЕМ жасауға болмайды:',
+    lbl_report: '📌 Кімге және қалай баяндау керек:',
+    lbl_phrase: '💬 Тәлімгердің үлгілі сөзі («Жасыл сия»):',
+    case_prefix: 'Кейс',
+    target_prefix: 'Стандарт межесі:',
+    status_green: '🟢 Тұрақты және қауіпсіз ахуал',
+    note_green: 'Ұжым сәтті бейімделді, жанжал тәуекелі бақылауда. Жоспарлы мониторинг режимі.',
+    status_warn: '🟡 Тәлімгерлердің нақты назары қажет',
+    note_warn: 'Жекелеген көрсеткіштер төмендеген — келесі бақылау нүктесіне дейін алдын алу талдауы қажет.',
+    status_risk: '🔴 Жоғары қауіп аймағы (24 сағат хаттамасы)',
+    note_risk: 'Тәрбиеші офицер мен психологтың қатысуымен микроклиматты жедел диагностикалау қажет.'
+  }
+};
+
+const MODULES = {
+  ru: [
+    {
+      weeks: 'Недели 1–4 • Интенсив',
+      title: 'Модуль 1. «Точка опоры» — управляемая адаптация',
+      sub: 'Снятие стресса входа, ясные правила и каналы доверия',
+      accent: false,
+      recruit: 'Входная диагностика, техники саморегуляции и управления сном, правовая памятка (права, обязанности, каналы связи с командованием и уполномоченным), малые «двойки взаимопомощи».',
+      mentor: 'Ежедневные 5-минутные вечерние круги обратной связи, фиксация первых 3 успехов каждого новобранца («зелёные чернила»), ранний скрининг по 8 «красным флагам».',
+      kpi: 'Индекс первичной адаптации ≥ 80% к концу 6-й недели; 100% знают каналы помощи.'
+    },
+    {
+      weeks: 'Недели 5–24 • Сквозной трек',
+      title: 'Модуль 2. «Горизонт роста» — интеграция «Sarbaz 2.0»',
+      sub: 'Прозрачный рейтинг к образовательным грантам без ЕНТ',
+      accent: false,
+      recruit: 'Персональная «Карта достижений» с 1-го месяца (учёба + дисциплина + физподготовка + взаимовыручка), профориентация на гражданскую специальность и финансовая грамотность.',
+      mentor: 'Ежемесячный понятный разбор личного рейтинга с каждым бойцом, снятие ощущения «потерянного года», помощь в оформлении итогового портфолио и объективной характеристики.',
+      kpi: '≥ 85% военнослужащих ведут Карту достижений и понимают траекторию к гранту.'
+    },
+    {
+      weeks: 'Недели 5–18 • Практический блок',
+      title: 'Модуль 3. «Технологический щит» — БПЛА, тактмед, цифровая гигиена',
+      sub: 'Современные прикладные навыки в открытом контуре',
+      accent: false,
+      recruit: 'Вводный стандарт БПЛА (физика полёта, безопасность, симуляторы), алгоритмы тактической медицины («делай — проверь — повтори»), 10 правил защиты от кибермошенников и лудомании.',
+      mentor: 'Проведение практических зачётов по единым чек-листам (без формальных конспектов), наставничество по безопасности повседневной деятельности.',
+      kpi: '≥ 90% сдают 3 практических зачёта (БПЛА, тактмед, цифровая гигиена) с первой попытки.'
+    },
+    {
+      weeks: 'Недели 1–24 • Управленческий контур',
+      title: 'Модуль 4. «Культура командования» — стандарт сержанта-наставника',
+      sub: 'Профилактика неуставных отношений, буллинга и инцидентов',
+      accent: true,
+      recruit: 'Живёт в предсказуемой, уважительной и безопасной среде без «негласной иерархии» и страха обратиться к старшему при проблеме.',
+      mentor: 'Настольное руководство (12 кейсов + 8 «красных флагов»), 5 контрольных пульс-замеров климата (ИАБК), алгоритм медиации конфликтов и конструктивной связи с родителями/психологом.',
+      kpi: 'Оценка наставничества 360° ≥ 4,2 из 5,0; снижение конфликтных инцидентов ≥ 40%.'
+    }
+  ],
+  kz: [
+    {
+      weeks: '1–4 апта • Қарқынды кезең',
+      title: '1-модуль. «Тірек нүктесі» — басқарылатын бейімдеу',
+      sub: 'Алғашқы стрессті азайту, анық ережелер мен сенім арналары',
+      accent: false,
+      recruit: 'Кіріс диагностикасы, өзін-өзі реттеу және ұйқыны басқару тәсілдері, құқықтық жадынама (құқықтар, міндеттер, өкілмен байланыс арналары), өзара көмек жұптары.',
+      mentor: 'Күнделікті 5 минуттық кешкі кері байланыс, әр сарбаздың алғашқы 3 жетістігін белгілеу («жасыл сия»), 8 «қызыл жалау» бойынша ерте бақылау.',
+      kpi: '6-апта соңында бейімделу индексі ≥ 80%; 100% көмек арналарын біледі.'
+    },
+    {
+      weeks: '5–24 апта • Тұтас трек',
+      title: '2-модуль. «Өсу көкжиегі» — «Sarbaz 2.0» ықпалдастығы',
+      sub: 'ҰБТ-сыз білім гранттарына ашық рейтинг траекториясы',
+      accent: false,
+      recruit: '1-айдан бастап жеке «Жетістіктер картасы» (оқу + тәртіп + дене даярлығы + өзара көмек), болашақ мамандықты таңдау және қаржылық сауаттылық.',
+      mentor: 'Әр сарбазбен ай сайын рейтингін ашық талдау, «босқа кеткен жыл» сезімін жою, қорытынды портфолио мен әділ мінездеме дайындауға көмектесу.',
+      kpi: 'Сарбаздардың ≥ 85%-ы Жетістіктер картасын жүргізіп, грант жолын түсінеді.'
+    },
+    {
+      weeks: '5–18 апта • Практикалық блок',
+      title: '3-модуль. «Технологиялық қалқан» — ҰҰА, тактмед, цифрлық гигиена',
+      sub: 'Ашық контурдағы заманауи қолданбалы дағдылар',
+      accent: false,
+      recruit: 'ҰҰА кіріспе стандарты (ұшу физикасы, қауіпсіздік, симуляторлар), тактикалық медицина алгоритмдері, кибералаяқтық пен лудоманиядан қорғанудың 10 ережесі.',
+      mentor: 'Бірыңғай чек-парақтар бойынша практикалық сынақтар өткізу (құрғақ конспектісіз), күнделікті қызмет қауіпсіздігін қадағалау.',
+      kpi: '≥ 90% үш практикалық сынақты (ҰҰА, тактмед, цифрлық гигиена) бірінші реттен тапсырады.'
+    },
+    {
+      weeks: '1–24 апта • Басқару контуры',
+      title: '4-модуль. «Командирлік мәдениет» — сержант-тәлімгер стандарты',
+      sub: 'Жарғыдан тыс қатынастар мен буллингтің алдын алу',
+      accent: true,
+      recruit: '«Жасырын иерархиясыз», қиындық туындаса старшинаға/офицерге қорықпай жүгіне алатын қауіпсіз әрі сыйластықты ортада қызмет етеді.',
+      mentor: 'Үстелдік нұсқаулық (12 кейс + 8 «қызыл жалау»), климатты 5 рет пульс-өлшеу (ИАБК), жанжалды медиациялау және ата-анамен/психологпен байланыс.',
+      kpi: '360° тәлімгерлік бағасы ≥ 4,2 / 5,0; жанжал оқиғаларын ≥ 40% азайту.'
+    }
+  ]
+};
+
+const DAYS30 = {
+  ru: [
+    { d: 'Дни 1–3', t: 'Ориентация без страха: карта части, понятный распорядок, знакомство с наставником и парой взаимопомощи.' },
+    { d: 'Дни 4–10', t: 'Навык саморегуляции (сон, дыхание, снятие тревоги) + открытый список прав и каналов обращения.' },
+    { d: 'Дни 11–20', t: 'Первые измеримые успехи (метод «зелёных чернил») + старт персональной Карты достижений «Sarbaz 2.0».' },
+    { d: 'Дни 21–30', t: 'Первый анонимный пульс-замер климата (ИАБК) + личная поддерживающая обратная связь от сержанта.' }
+  ],
+  kz: [
+    { d: '1–3 күндер', t: 'Қорқынышсыз бағдарлану: бөлім картасы, анық күн тәртібі, тәлімгермен және өзара көмек серіктесімен танысу.' },
+    { d: '4–10 күндер', t: 'Өзін-өзі реттеу дағдысы (ұйқы, тыныс алу, үрейді басу) + құқықтар мен өтініш арналарының ашық тізімі.' },
+    { d: '11–20 күндер', t: 'Алғашқы нақты жетістіктер («жасыл сия» әдісі) + «Sarbaz 2.0» жеке Жетістіктер картасын бастау.' },
+    { d: '21–30 күндер', t: 'Алғашқы анонимді климат өлшеуі (ИАБК) + сержанттан қолдаушы жеке кері байланыс.' }
+  ]
+};
+
+const FLAGS = {
+  ru: [
+    {
+      name: 'Резкая социальная изоляция',
+      hint: 'Уходит в сторону в свободное время, ест один, избегает взгляда',
+      doStep: 'Провести спокойный личный разговор наедине (5–7 мин) без обвинений, включить в рабочую «двойку» с надёжным доброжелательным товарищем.',
+      dontStep: 'Высмеивать при строе («что ты как одиночка?») или оставлять «сам привыкнет».',
+      reportStep: 'Отметка в листе наблюдения сержанта; если за 48 ч динамики нет — сообщить офицеру-воспитателю.'
+    },
+    {
+      name: 'Сбой сна, заторможенность или сбивчивая речь',
+      hint: 'Не высыпается, путает простые команды, резкая усталость днём',
+      doStep: 'Проверить режим ночного отдыха (нет ли скрытых ночных «поручений»), направить на профилактический осмотр и беседу с психологом.',
+      dontStep: 'Загружать дополнительными нарядами «для бодрости» и кричать за медлительность.',
+      reportStep: 'Немедленно проинформировать командира взвода и психолога подразделения.'
+    },
+    {
+      name: 'Внезапная потеря интереса и апатия',
+      hint: 'Раньше старался, а за 2–3 дня «потух», перестал следить за формой',
+      doStep: 'Уточнить в доверительном тоне, не случилось ли беды дома или конфликта в коллективе; дать короткую посильную задачу с быстрой фиксацией успеха.',
+      dontStep: 'Списывать всё на «лень» и выносить публичный выговор без выяснения причины.',
+      reportStep: 'Передать сигнал офицеру-воспитателю в течение текущих суток.'
+    },
+    {
+      name: 'Напряжение и «замолкание» в микрогруппе',
+      hint: 'При входе сержанта группа резко стихает, один боец выглядит скованным',
+      doStep: 'Провести раздельные спокойные беседы с участниками, проверить распределение хозработ и сменить состав рабочих микрогрупп.',
+      dontStep: 'Допрашивать пострадавшего при всех — это гарантированно усилит скрытую месть.',
+      reportStep: 'Обязательный доклад командиру роты и внеплановый анонимный пульс-замер ИАБК.'
+    },
+    {
+      name: 'Косвенные признаки скрытого давления',
+      hint: 'Постоянно выполняет чужую работу, отдаёт вещи/деньги, «случайные» ссадины',
+      doStep: 'Немедленно обеспечить физическую безопасность бойца (перевести под прямой контроль офицера), зафиксировать факты и исключить контакт с возможным агрессором.',
+      dontStep: 'Пытаться «замять внутри взвода» или заставлять мириться под давлением.',
+      reportStep: 'Экстренный доклад по команде (в течение 1 часа) + подключение психолога и медслужбы.'
+    },
+    {
+      name: 'Резкие вспышки раздражения и агрессии',
+      hint: 'Спокойный парень внезапно срывается на крик или грубость на мелкий повод',
+      doStep: 'Снизить тон голоса, вывести из конфликтной точки на 10 минут («пауза остывания»), затем спокойно разобрать реальный триггер.',
+      dontStep: 'Вступать в крик и демонстративную борьбу за власть на глазах у строя.',
+      reportStep: 'Доклад офицеру-воспитателю; при повторении — консультация психолога.'
+    },
+    {
+      name: 'Финансовый, кредитный или цифровой стресс',
+      hint: 'Паника после звонков, просит в долг у сослуживцев, тревога из-за ставок/мошенников',
+      doStep: 'Выяснить без осуждения суть проблемы (часто это звонки коллекторов, микрозаймы или шантаж в мессенджерах) и подключить правовую помощь части.',
+      dontStep: 'Игнорировать («твои гражданские дела») — финансовый шантаж один из главных триггеров ЧП.',
+      reportStep: 'Конфиденциальный доклад офицеру-воспитателю и юристу/психологу.'
+    },
+    {
+      name: 'Отказ от связи с семьёй или тревожные звонки родителей',
+      hint: 'Перестал звонить родным либо родители в панике ищут правду о состоянии сына',
+      doStep: 'Организовать спокойный подтверждённый созвон с семьёй в установленное время, при необходимости дать родителям честную и уважительную обратную связь от командира.',
+      dontStep: 'Запрещать связь с домом или отвечать родителям грубым формализмом.',
+      reportStep: 'Информировать замкомандира по ВиИР в тот же день.'
+    }
+  ],
+  kz: [
+    {
+      name: 'Күрт оқшаулану',
+      hint: 'Бос уақытта шетте жүреді, жалғыз тамақтанады, көзге тік қарамайды',
+      doStep: 'Айыптамай, оңашада 5–7 минут сабырлы сөйлесу; сенімді әрі ашық жолдасымен бір жұпқа қосу.',
+      dontStep: 'Сап алдында келеке ету («неге жалғыз жүрсің?») немесе «өзі үйренеді» деп қалдыру.',
+      reportStep: 'Сержанттың бақылау парағына белгілеу; 48 сағатта өзгеріс болмаса — тәрбиеші офицерге хабарлау.'
+    },
+    {
+      name: 'Ұйқының бұзылуы, тежелу немесе сөйлеудің шатасуы',
+      hint: 'Ұйқысы қанбайды, қарапайым бұйрықты шатастырады, күндіз қатты шаршайды',
+      doStep: 'Түнгі демалыс тәртібін тексеру (жасырын түнгі «тапсырмалар» жоқ па), медтексеру мен психолог сұхбатына жолдау.',
+      dontStep: '«Сергісін» деп қосымша кезекшілік беру және баяулығы үшін айқайлау.',
+      reportStep: 'Взвод командирі мен бөлімше психологына дереу хабарлау.'
+    },
+    {
+      name: 'Қызығушылықтың күрт жоғалуы және енжарлық',
+      hint: 'Бұрын тырысып жүрген сарбаз 2–3 күнде «сөніп» қалды, киіміне қарамайды',
+      doStep: 'Сенімді үнмен үйде немесе ұжымда қиындық болмағанын сұрау; жылдам табысқа жеткізетін қысқа тапсырма беру.',
+      dontStep: 'Себебін анықтамай «жалқаулық» деп бағалап, көпшілік алдында сөгіс жариялау.',
+      reportStep: 'Сол тәулік ішінде тәрбиеші офицерге белгі беру.'
+    },
+    {
+      name: 'Шағын топтағы шиеленіс және «күрт үнсіздік»',
+      hint: 'Сержант кіргенде топ сөзін кілт үзеді, бір сарбаз қысылып тұрады',
+      doStep: 'Қатысушылармен бөлек-бөлек сабырлы сөйлесу, шаруашылық жұмыстардың бөлінуін тексеру, шағын топ құрамын ауыстыру.',
+      dontStep: 'Зардап шегушіні бәрінің көзінше тергеу — бұл жасырын кек алуды күшейтеді.',
+      reportStep: 'Рота командиріне міндетті баяндама және жоспардан тыс анонимді ИАБК өлшеуі.'
+    },
+    {
+      name: 'Жасырын қысымның жанама белгілері',
+      hint: 'Үнемі өзгенің жұмысын істейді, затын/ақшасын береді, «кездейсоқ» көгерулер бар',
+      doStep: 'Сарбаздың физикалық қауіпсіздігін дереу қамтамасыз ету (офицердің тікелей бақылауына алу), деректерді тіркеу.',
+      dontStep: '«Взвод ішінде жауып қоюға» тырысу немесе қысыммен татуластыру.',
+      reportStep: 'Команда бойынша шұғыл баяндама (1 сағат ішінде) + психолог пен медқызметті қосу.'
+    },
+    {
+      name: 'Күрт ашушаңдық және агрессия жарқылы',
+      hint: 'Сабырлы жігіт ұсақ себепке бола кенеттен айқайға немесе дөрекілікке көшеді',
+      doStep: 'Дауыс ырғағын бәсеңдету, жанжал ортасынан 10 минутқа шығару («суыну үзілісі»), кейін нақты себебін талдау.',
+      dontStep: 'Саптың көзінше айқайға басып, күш көрсету бәсекесіне түсу.',
+      reportStep: 'Тәрбиеші офицерге баяндау; қайталанса — психолог кеңесі.'
+    },
+    {
+      name: 'Қаржылық, несиелік немесе цифрлық стресс',
+      hint: 'Қоңыраудан кейін үрейленеді, жолдастарынан қарыз сұрайды, бәс/алаяқтарға бола мазасыз',
+      doStep: 'Сынға алмай мәселенің мәнін анықтау (көбіне микрокредит, коллектор немесе мессенджердегі бопсалау) және бөлімнің заңгерлік көмегін қосу.',
+      dontStep: 'Елемеу («сенің азаматтық шаруаң») — қаржылық бопсалау ТЖ-ның басты себептерінің бірі.',
+      reportStep: 'Тәрбиеші офицер мен заңгерге/психологқа құпия баяндау.'
+    },
+    {
+      name: 'Отбасымен байланыстан бас тарту немесе ата-ананың үрейлі қоңырауы',
+      hint: 'Үйіне хабарласпай қойды не ата-анасы баласының жағдайына алаңдап іздей бастады',
+      doStep: 'Белгіленген уақытта отбасымен сабырлы байланыс ұйымдастыру, қажет болса ата-анаға командир атынан адал әрі сыйластықты жауап беру.',
+      dontStep: 'Үймен байланысқа тыйым салу немесе ата-анаға дөрекі формализммен жауап беру.',
+      reportStep: 'Сол күні тәрбие және идеологиялық жұмыс жөніндегі орынбасарға хабарлау.'
+    }
+  ]
+};
+
+const GREEN_INK = {
+  ru: {
+    steps: ['1. ФАКТ (без ярлыков)', '2. ПОЗИТИВНАЯ ОПОРА', '3. ТРЕБОВАНИЕ СТАНДАРТА', '4. КОНКРЕТНЫЙ ШАГ'],
+    badTitle: '❌ Как ломает дисциплину и доверие:',
+    badText: '«Опять еле плетёшься, руки не оттуда растут! Из-за тебя вся рота будет отжиматься — стыдобища!»',
+    goodTitle: '✅ Как действует авторитетный наставник («Зелёные чернила»):',
+    goodText: '«Азамат, по разборке магазина ты сегодня уложился быстрее, чем вчера — прогресс есть (опора). По нормативу сборки не хватило 6 секунд на фиксацию затвора (факт и стандарт). После ужина 10 минут отработаем именно этот узел в паре — завтра закроешь уверенно (шаг)».'
+  },
+  kz: {
+    steps: ['1. ДЕРЕК (таңбасыз)', '2. ОҢ ТІРЕК', '3. СТАНДАРТ ТАЛАБЫ', '4. НАҚТЫ ҚАДАМ'],
+    badTitle: '❌ Тәртіп пен сенімді қалай бұзады:',
+    badText: '«Тағы сүйретіліп жүрсің, қолыңнан түк келмейді! Сенің кесіріңнен бүкіл рота жазаланады — ұят!»',
+    goodTitle: '✅ Беделді тәлімгер қалай әрекет етеді («Жасыл сия»):',
+    goodText: '«Азамат, бүгін оқжатарды бөлшектеуде кешегіден жылдам болдың — ілгерілеу бар (тірек). Жинау нормативінде бекітпені орнатуға 6 секунд жетпеді (дерек пен стандарт). Кешкі астан кейін дәл осы түйінді жұппен 10 минут пысықтаймыз — ертең сенімді тапсырасың (қадам)».'
+  }
+};
+
+const CASES = {
+  ru: [
+    {
+      title: 'Кейс 1. Скрытые «поручения» в кубрике',
+      scenario: 'Вечером на 3-й неделе службы вы замечаете, что новобранец Нурлан уже второй раз подряд один моет участок, который по графику закреплён за двумя более уверенными ребятами из его же призыва. На ваш вопрос он тихо отвечает: «Всё нормально, я сам вызвался».',
+      options: [
+        {
+          letter: 'А',
+          text: 'Махнуть рукой: «Раз сам вызвался — молодец, главное, чтобы пол был чистый и без жалоб».',
+          grade: 'warn',
+          verdict: '⚠️ Опасное попустительство: так зарождается «негласная иерархия».',
+          explain: 'Когда сержант закрывает глаза на перекос графика, за 2–3 недели неформальные «лидеры» переходят от бытовых поручений к системному унижению и вымогательству.',
+          phrase: 'Правильный шаг: спокойно восстановить официальный график при всём отделении без публичного допроса Нурлана.'
+        },
+        {
+          letter: 'Б',
+          text: 'При всех жёстко отчитать тех двоих и заставить Нурлана вслух признаться, кто его заставил.',
+          grade: 'bad',
+          verdict: '❌ Высокий риск скрытой мести и клейма «ябеды».',
+          explain: 'Публичный допрос пострадавшего при коллективе ставит его под прямой удар ночью. В результате конфликты просто уходят глубже в тень.',
+          phrase: 'Наставник никогда не использует новобранца как «свидетеля обвинения» перед группой — ответственность за график несёт командир.'
+        },
+        {
+          letter: 'В',
+          text: 'Спокойно вернуть контроль на себя: «График утверждён мной, самовольные замены запрещены. Сегодня участок закрывают те, кто по списку». Затем отдельно переговорить с каждым.',
+          grade: 'good',
+          verdict: '✅ Эталон «Авторитетного наставника»!',
+          explain: 'Вы мгновенно пресекли негласную власть, не подставив Нурлана: причина остановки — Ваше требование устава и графика, а не его «жалоба». Далее — раздельные короткие беседы и контроль смены пар.',
+          phrase: '«Парни, в этом отделении порядок держу я, а не стихийные договорённости. Нурлан, за готовность помогать спасибо — но порядок один для всех: каждый отвечает за свой участок по графику».'
+        }
+      ]
+    },
+    {
+      title: 'Кейс 2. Срыв на нормативе в первую неделю',
+      scenario: 'Новобранец 18 лет (до призыва почти не занимался спортом) на 6-й день проваливает норматив, сбивает дыхание, начинает нервно смеяться, а двое сослуживцев позади тихо хихикают. Строй ждёт вашей реакции.',
+      options: [
+        {
+          letter: 'А',
+          text: 'Сделать его примером перед строем: «Смотрите, кого к нам прислали — пока он не сдаст, вся группа будет бегать ещё круг!»',
+          grade: 'bad',
+          verdict: '❌ Прямой запуск травли (буллинга) руками командира.',
+          explain: 'Коллективное наказание за слабость одного новичка гарантированно настраивает отделение против него и запускает неуставное давление уже вечером.',
+          phrase: 'Авторитетный командир никогда не натравливает коллектив на отстающего.'
+        },
+        {
+          letter: 'Б',
+          text: 'Спокойно пресечь смешки взглядом и короткой командой «Отставить разговоры», зафиксировать его реальный базовый старт и закрепить план прироста на 2 недели.',
+          grade: 'good',
+          verdict: '✅ Точное применение метода «Зелёные чернила»!',
+          explain: 'Вы защитили достоинство бойца, показали отделению стандарт взаимоуважения и перевели провал в управляемую измеримую цель (связка с личной Картой достижений «Sarbaz 2.0»).',
+          phrase: '«Отставить смех — через месяц мы оцениваем не кто с чего начал, а кто сколько прибавил. Дамир, ты не сошёл с дистанции и доработал до конца — характер есть. С сегодняшнего дня фиксируем базу и за две недели выходим на норматив. Работаем».'
+        },
+        {
+          letter: 'В',
+          text: 'Сразу освободить его от упражнения и отправить сидеть на скамейке, чтобы «не позорился».',
+          grade: 'warn',
+          verdict: '⚠️ Закрепление роли «слабого» и потеря мотивации.',
+          explain: 'Исключение из общей работы без плана восстановления формирует у парня чувство неполноценности, а у остальных — ощущение несправедливости.',
+          phrase: 'Нужна не отмена требования, а понятная ступенька роста с поддержкой наставника.'
+        }
+      ]
+    },
+    {
+      title: 'Кейс 3. Телефонный шантаж и микрозайм',
+      scenario: 'На 5-й неделе после разрешённого сеанса связи новобранец резко побледнел, отказался от ужина, а вечером попытался занять крупную сумму у двух товарищей. В разговоре наедине признаётся: «Пишут из микрофинансов и угрожают прислать фото матери и в часть».',
+      options: [
+        {
+          letter: 'А',
+          text: 'Сказать: «Сам набрал долгов на гражданке — сам и решай, меня в свои финансовые дела не впутывай».',
+          grade: 'bad',
+          verdict: '❌ Критическая ошибка! Финансовый шантаж — один из главных триггеров ЧП.',
+          explain: 'Оставленный в панике 18-летний парень в такой ситуации способен на самовольный уход или крайние поступки. Протокол «красного флага № 7» требует немедленной поддержки.',
+          phrase: 'Безопасность жизни и психики военнослужащего всегда выше «гражданских границ» проблемы.'
+        },
+        {
+          letter: 'Б',
+          text: 'Сразу успокоить без осуждения, сохранить скриншоты угроз, запретить переводить деньги мошенникам и в тот же день конфиденциально подключить офицера-воспитателя и правовую помощь.',
+          grade: 'good',
+          verdict: '✅ Безупречное выполнение протокола 24 часа!',
+          explain: 'Вы сняли острую панику («ты не один, это решается законно»), перекрыли канал шантажа и перевели ситуацию в правовое поле (отсрочка по кредитам для срочников РК + защита от вымогателей).',
+          phrase: '«Успокойся, ты правильно сделал, что сказал мне сразу — за это уважение. Ничего никому не переводи. По закону для срочников действует отсрочка, а угрозы — это статья. Сейчас спокойно поужинаешь, и мы вместе с офицером-воспитателем оформим всё официально».'
+        },
+        {
+          letter: 'В',
+          text: 'Скинуться всем взводом, чтобы «по-братски закрыть долг и не выносить сор из избы».',
+          grade: 'warn',
+          verdict: '⚠️ Ловушка: поборы во взводе + продолжение шантажа.',
+          explain: 'Сбор денег с сослуживцев сам по себе является грубым нарушением, а шантажисты после первой оплаты почти всегда требуют сумму вдвое больше.',
+          phrase: 'Финансовые угрозы решаются только через официальный правовой контур части.'
+        }
+      ]
+    }
+  ],
+  kz: [
+    {
+      title: '1-кейс. Кубриктегі жасырын «тапсырмалар»',
+      scenario: 'Қызметтің 3-аптасында кешке жас сарбаз Нұрланның кесте бойынша өз шақырылымындағы екі пысық жігітке бекітілген аумақты екінші рет қатарынан жалғыз жуып жатқанын байқайсыз. Сұрағыңызға ол ақырын: «Бәрі дұрыс, өзім көмектесейін дедім», — деп жауап береді.',
+      options: [
+        {
+          letter: 'А',
+          text: 'Қол сілтеу: «Өзі қаласа — жарайды, бастысы еден таза болса, шағым жоқ».',
+          grade: 'warn',
+          verdict: '⚠️ Қауіпті немқұрайлылық: «жасырын иерархия» дәл осылай басталады.',
+          explain: 'Сержант кестенің бұзылуына көз жұмса, 2–3 аптада бейресми «көшбасшылар» тұрмыстық тапсырмадан жүйелі қысымға көшеді.',
+          phrase: 'Дұрыс қадам: Нұрланды көпшілік алдында тергемей, ресми кестені бүкіл бөлімшеге бірдей қалпына келтіру.'
+        },
+        {
+          letter: 'Б',
+          text: 'Бәрінің көзінше ана екі жігітке қатты ұрысып, Нұрланнан «кім мәжбүрледі?» деп дауыстап айтқызу.',
+          grade: 'bad',
+          verdict: '❌ Жасырын кек алу мен «шағымданушы» таңбасының жоғары қаупі.',
+          explain: 'Зардап шеккен сарбазды ұжым алдында тергеу оны түнде тікелей соққы астына қояды. Жанжал жасырын түрге ауысады.',
+          phrase: 'Тәлімгер ешқашан жас сарбазды топ алдында «айыптау куәгері» ретінде пайдаланбайды.'
+        },
+        {
+          letter: 'В',
+          text: 'Бақылауды өзіңізге алу: «Кестені мен бекіттім, өз бетінше ауысуға тыйым салынады. Бүгін аумақты тізімдегілер жинайды». Кейін әрқайсысымен бөлек сөйлесу.',
+          grade: 'good',
+          verdict: '✅ «Беделді тәлімгер» эталоны!',
+          explain: 'Сіз Нұрланды соққы астына қоймай, жасырын билікті бірден тоқтаттыңыз: себеп оның шағымы емес, Сіздің жарғы мен кесте талабыңыз.',
+          phrase: '«Жігіттер, бұл бөлімшеде тәртіпті стихиялы келісімдер емес, мен ұстаймын. Нұрлан, көмекке дайындығыңа рақмет — бірақ тәртіп бәріне ортақ: әркім кесте бойынша өз аумағына жауап береді».'
+        }
+      ]
+    },
+    {
+      title: '2-кейс. Алғашқы аптада нормативтен сүріну',
+      scenario: '18 жастағы жас сарбаз (әскерге дейін спортпен сирек айналысқан) 6-күні нормативті орындай алмай, тынысы тарылып, қобалжып күле бастайды, арттағы екі сарбаз сыбырлап мысқылдайды. Сап сіздің шешіміңізді күтіп тұр.',
+      options: [
+        {
+          letter: 'А',
+          text: 'Сап алдында мысал қылу: «Міне, кімді жіберген — осы тапсырмайынша бүкіл топ тағы бір айналым жүгіреді!»',
+          grade: 'bad',
+          verdict: '❌ Командир қолымен буллингті (қудалауды) тікелей іске қосу.',
+          explain: 'Бір жаңа сарбаздың әлсіздігі үшін ұжымды жазалау бүкіл бөлімшені оған қарсы қойып, кешке жарғыдан тыс қысым тудырады.',
+          phrase: 'Беделді командир ешқашан ұжымды артта қалған сарбазға айдап салмайды.'
+        },
+        {
+          letter: 'Б',
+          text: 'Күлкіні сабырлы түрде «Әңгімені тоқтат!» бұйрығымен тию, оның нақты бастапқы деңгейін тіркеп, 2 апталық өсу жоспарын бекіту.',
+          grade: 'good',
+          verdict: '✅ «Жасыл сия» әдісінің дәл қолданылуы!',
+          explain: 'Сіз сарбаздың ар-намысын қорғап, ұжымға өзара сыйластық стандартын көрсеттіңіз және сәтсіздікті өлшенетін мақсатқа («Sarbaz 2.0» картасы) айналдырдыңыз.',
+          phrase: '«Күлкіні тоқтатыңдар — бір айдан кейін кімнің қайдан бастағанын емес, кімнің қанша өскенін бағалаймыз. Дамир, дистанциядан шықпай соңына дейін жеттің — мінезің бар. Бүгіннен бастап базаны тіркеп, екі аптада нормативке шығамыз».'
+        },
+        {
+          letter: 'В',
+          text: '«Ұят болмасын» деп жаттығудан мүлдем босатып, орындыққа отырғызып қою.',
+          grade: 'warn',
+          verdict: '⚠️ «Әлсіз» рөлін бекіту және мотивацияны жоғалту.',
+          explain: 'Қалпына келтіру жоспарынсыз ортақ жұмыстан шеттету жігітте кемсіну сезімін, ал өзгелерде әділетсіздік әсерін тудырады.',
+          phrase: 'Талапты алып тастау емес, тәлімгер қолдауымен нақты өсу баспалдағы қажет.'
+        }
+      ]
+    },
+    {
+      title: '3-кейс. Телефон арқылы бопсалау және микронесие',
+      scenario: '5-аптада рұқсат етілген байланыстан кейін жас сарбаз күрт бозарып, кешкі астан бас тартады, ал кешке екі жолдасынан ірі сома қарыз сұрайды. Оңаша сұхбатта: «Микроқаржыдан жазып, анама және бөлімге сурет жібереміз деп қорқытып жатыр», — деп мойындайды.',
+      options: [
+        {
+          letter: 'А',
+          text: '«Азаматтық өмірде өзің алдың — өзің шеш, мені қаржылық шаруаңа араластырма» деу.',
+          grade: 'bad',
+          verdict: '❌ Өте қауіпті қателік! Қаржылық бопсалау — ТЖ-ның басты себептерінің бірі.',
+          explain: 'Үрейде жалғыз қалған 18 жастағы сарбаз бөлімді өз бетімен тастап кетуге немесе ауыр әрекетке баруы мүмкін. № 7 «қызыл жалау» хаттамасы шұғыл қолдауды талап етеді.',
+          phrase: 'Әскери қызметшінің өмірі мен психикасының қауіпсіздігі кез келген формальды шекарадан жоғары.'
+        },
+        {
+          letter: 'Б',
+          text: 'Сынға алмай сабырға шақыру, қорқыту скриншоттарын сақтау, алаяқтарға ақша аударуға тыйым салу және сол күні құпия түрде тәрбиеші офицер мен заңгерлік көмекті қосу.',
+          grade: 'good',
+          verdict: '✅ 24 сағаттық хаттаманың мінсіз орындалуы!',
+          explain: 'Сіз жедел үрейді басып («сен жалғыз емессің, бұл заңмен шешіледі»), бопсалау арнасын жауып, мәселені құқықтық өріске (ҚР мерзімді сарбаздарына несие кейінге шегеру) көшірдіңіз.',
+          phrase: '«Сабыр сақта, маған бірден айтқаның өте дұрыс — бұл үшін құрмет. Ешкімге ештеңе аударма. Заң бойынша мерзімді сарбаздарға несие шегерімі бар, ал қорқыту — қылмыстық бап. Қазір тамақтан, тәрбиеші офицермен бірге бәрін ресми рәсімдейміз».'
+        },
+        {
+          letter: 'В',
+          text: '«Сыртқа шығармайық» деп бүкіл взвод болып ақша жинап қарызын жабу.',
+          grade: 'warn',
+          verdict: '⚠️ Тұзақ: взводта ақша жинау + бопсалаудың жалғасуы.',
+          explain: 'Қызметтестерден ақша жинаудың өзі өрескел бұзушылық, ал бопсалаушылар бірінші төлемнен кейін әдетте екі есе көп сұрайды.',
+          phrase: 'Қаржылық қорқыту тек бөлімнің ресми құқықтық контуры арқылы шешіледі.'
+        }
+      ]
+    }
+  ]
+};
+
+const SLIDERS_META = {
+  ru: [
+    { id: 's1', name: '1. Индекс первичной адаптации (пульс-опрос)', target: '≥ 80%', minGood: 80, rec: 'Усилить вечерние круги обратной связи и проверить малые «двойки взаимопомощи» (Модуль 1).' },
+    { id: 's2', name: '2. Психологическая безопасность и доверие наставнику', target: '≥ 85%', minGood: 85, rec: 'Провести внеплановый конфиденциальный разбор микроклимата с офицером-воспитателем и психологом.' },
+    { id: 's3', name: '3. Сдача практических зачётов (БПЛА / тактмед / гигиена)', target: '≥ 90%', minGood: 90, rec: 'Перевести отработку слабых узлов в парный практический формат «делай — проверь — повтори».' },
+    { id: 's4', name: '4. Вовлечённость в образовательный трек «Sarbaz 2.0»', target: '≥ 85%', minGood: 85, rec: 'Провести 15-минутный разбор личных Карт достижений — показать каждому бойцу его реальный путь к гранту.' },
+    { id: 's5', name: '5. Качество наставничества сержантов (оценка 360°)', target: '≥ 84% (4,2/5)', minGood: 84, rec: 'Провести короткую практическую сессию с сержантами по разбору 2 кейсов «Культуры командования».' },
+    { id: 's6', name: '6. Отсутствие конфликтных инцидентов и нарушений', target: '≥ 85%', minGood: 85, rec: 'Включить режим усиленного контроля по чек-листу 8 «красных флагов» и проверить график нарядов/хозработ.' }
+  ],
+  kz: [
+    { id: 's1', name: '1. Бастапқы бейімделу индексі (пульс-сауалнама)', target: '≥ 80%', minGood: 80, rec: 'Кешкі кері байланыс шеңберлерін күшейтіп, өзара көмек жұптарын тексеру (1-модуль).' },
+    { id: 's2', name: '2. Психологиялық қауіпсіздік және тәлімгерге сенім', target: '≥ 85%', minGood: 85, rec: 'Тәрбиеші офицер және психологпен бірге микроклиматты жоспардан тыс құпия талдау.' },
+    { id: 's3', name: '3. Практикалық сынақтарды тапсыру (ҰҰА / тактмед / гигиена)', target: '≥ 90%', minGood: 90, rec: 'Әлсіз тақырыптарды жұптық «жаса — тексер — қайтала» практикалық форматына көшіру.' },
+    { id: 's4', name: '4. «Sarbaz 2.0» білім трегіне қатысу деңгейі', target: '≥ 85%', minGood: 85, rec: 'Жеке Жетістіктер картасы бойынша 15 минуттық талдау өткізіп, әр сарбазға грант жолын көрсету.' },
+    { id: 's5', name: '5. Сержанттық тәлімгерлік сапасы (360° бағалау)', target: '≥ 84% (4,2/5)', minGood: 84, rec: 'Сержанттармен «Командирлік мәдениеттің» 2 кейсі бойынша қысқа практикалық сессия өткізу.' },
+    { id: 's6', name: '6. Жанжал оқиғалары мен бұзушылықтардың болмауы', target: '≥ 85%', minGood: 85, rec: '8 «қызыл жалау» чек-парағы бойынша күшейтілген бақылау қосып, кезекшілік кестесін тексеру.' }
+  ]
+};
+
+let sliderValues = [84, 88, 92, 86, 86, 90];
+
+function t(key) {
+  return I18N[currentLang][key] || key;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.getElementById('btn-kz').classList.toggle('active', lang === 'kz');
+  renderAll();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderStaticText() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[currentLang][key]) {
+      el.innerHTML = I18N[currentLang][key];
+    }
+  });
+}
+
+function renderArch() {
+  const cont = document.getElementById('modules-container');
+  cont.innerHTML = MODULES[currentLang].map((m, i) => `
+    <div class="module-card ${m.accent ? 'gold-accent' : ''} ${i === 0 ? 'open' : ''}" id="mod-${i}">
+      <button class="module-head" onclick="toggleModule(${i})">
+        <div>
+          <span class="mod-weeks">${m.weeks}</span>
+          <div class="mod-title">${m.title}</div>
+          <div class="mod-sub">${m.sub}</div>
+        </div>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="module-body">
+        <div class="dual-box">
+          <div class="mini-pane">
+            <div class="mp-lbl">${t('lbl_recruit')}</div>
+            <div>${m.recruit}</div>
+          </div>
+          <div class="mini-pane">
+            <div class="mp-lbl">${t('lbl_mentor')}</div>
+            <div>${m.mentor}</div>
+          </div>
+        </div>
+        <div class="kpi-chip"><b>${t('lbl_kpi')}</b> ${m.kpi}</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('days30-container').innerHTML = DAYS30[currentLang].map(d => `
+    <div class="day-tile">
+      <b>${d.d}</b>
+      <div>${d.t}</div>
+    </div>
+  `).join('');
+}
+
+function toggleModule(idx) {
+  document.getElementById('mod-' + idx).classList.toggle('open');
+}
+
+function renderFlags() {
+  const cont = document.getElementById('flags-container');
+  cont.innerHTML = FLAGS[currentLang].map((f, i) => `
+    <div class="flag-item ${i === 0 ? 'open' : ''}" id="flag-${i}">
+      <button class="flag-btn" onclick="toggleFlag(${i})">
+        <span class="flag-num">${i + 1}</span>
+        <div class="flag-head-text">
+          <div class="flag-name">${f.name}</div>
+          <div class="flag-hint">${f.hint}</div>
+        </div>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="flag-detail">
+        <div class="proto-step proto-do"><b>${t('lbl_do')}</b> ${f.doStep}</div>
+        <div class="proto-step proto-dont"><b>${t('lbl_dont')}</b> ${f.dontStep}</div>
+        <div class="proto-step proto-report"><b>${t('lbl_report')}</b> ${f.reportStep}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const gi = GREEN_INK[currentLang];
+  document.getElementById('formula-container').innerHTML = gi.steps.map(s => `<span class="f-pill">${s}</span>`).join('');
+  document.getElementById('compare-container').innerHTML = `
+    <div class="cmp-bad"><b>${gi.badTitle}</b><br>${gi.badText}</div>
+    <div class="cmp-good"><b>${gi.goodTitle}</b><br>${gi.goodText}</div>
+  `;
+}
+
+function toggleFlag(idx) {
+  document.getElementById('flag-' + idx).classList.toggle('open');
+}
+
+function renderCases() {
+  const list = CASES[currentLang];
+  const tabsEl = document.getElementById('case-tabs');
+  tabsEl.innerHTML = list.map((c, i) => `
+    <button class="case-tab-btn ${i === currentCaseIdx ? 'active' : ''} ${solvedCases[i] ? 'solved' : ''}" onclick="selectCase(${i})">
+      ${t('case_prefix')} ${i + 1} ${solvedCases[i] ? '✓' : ''}
+    </button>
+  `).join('');
+
+  const c = list[currentCaseIdx];
+  document.getElementById('case-title').textContent = c.title;
+  document.getElementById('case-scenario').textContent = c.scenario;
+
+  const picked = solvedCases[currentCaseIdx];
+  document.getElementById('case-options').innerHTML = c.options.map((opt, idx) => {
+    let cls = '';
+    if (picked && picked.idx === idx) {
+      cls = opt.grade === 'good' ? 'picked-good' : (opt.grade === 'bad' ? 'picked-bad' : 'picked-warn');
+    }
+    return `
+      <button class="opt-btn ${cls}" onclick="pickOption(${idx})">
+        <span class="opt-letter">${opt.letter}</span>
+        <span>${opt.text}</span>
+      </button>
+    `;
+  }).join('');
+
+  const fbEl = document.getElementById('case-feedback');
+  if (picked) {
+    const opt = c.options[picked.idx];
+    fbEl.className = 'feedback-box show ' + (opt.grade === 'good' ? 'fb-good' : (opt.grade === 'bad' ? 'fb-bad' : 'fb-warn'));
+    fbEl.innerHTML = `
+      <div style="font-weight:800;margin-bottom:4px;">${opt.verdict}</div>
+      <div>${opt.explain}</div>
+      <div class="phrase-quote"><b>${t('lbl_phrase')}</b><br>${opt.phrase}</div>
+    `;
+  } else {
+    fbEl.className = 'feedback-box';
+    fbEl.innerHTML = '';
+  }
+}
+
+function selectCase(idx) {
+  currentCaseIdx = idx;
+  renderCases();
+}
+
+function pickOption(optIdx) {
+  solvedCases[currentCaseIdx] = { idx: optIdx };
+  renderCases();
+}
+
+function renderIabk() {
+  const metas = SLIDERS_META[currentLang];
+  const cont = document.getElementById('sliders-container');
+  cont.innerHTML = metas.map((m, i) => `
+    <div class="slider-row">
+      <div class="slider-top">
+        <span class="slider-name">${m.name}</span>
+        <span class="slider-val" id="sval-${i}">${sliderValues[i]}%</span>
+      </div>
+      <input type="range" min="30" max="100" value="${sliderValues[i]}" oninput="updateSlider(${i}, this.value)">
+      <div class="slider-target">${t('target_prefix')} ${m.target}</div>
+    </div>
+  `).join('');
+  recalcIabk();
+}
+
+function updateSlider(idx, val) {
+  sliderValues[idx] = Number(val);
+  document.getElementById('sval-' + idx).textContent = val + '%';
+  recalcIabk();
+}
+
+function applyPreset(mode) {
+  if (mode === 'risk') {
+    sliderValues = [62, 65, 78, 55, 70, 68];
+  } else {
+    sliderValues = [88, 91, 94, 89, 88, 93];
+  }
+  renderIabk();
+}
+
+function recalcIabk() {
+  const avg = Math.round(sliderValues.reduce((a, b) => a + b, 0) / sliderValues.length);
+  const minVal = Math.min(...sliderValues);
+  const banner = document.getElementById('score-banner');
+  const statusEl = document.getElementById('score-status');
+  const noteEl = document.getElementById('score-note');
+  document.getElementById('score-big').textContent = avg + '%';
+
+  banner.classList.remove('warn', 'risk');
+  if (avg >= 84 && minVal >= 75) {
+    statusEl.textContent = t('status_green');
+    noteEl.textContent = t('note_green');
+  } else if (avg >= 72 && minVal >= 60) {
+    banner.classList.add('warn');
+    statusEl.textContent = t('status_warn');
+    noteEl.textContent = t('note_warn');
+  } else {
+    banner.classList.add('risk');
+    statusEl.textContent = t('status_risk');
+    noteEl.textContent = t('note_risk');
+  }
+
+  const metas = SLIDERS_META[currentLang];
+  const weak = metas.filter((m, i) => sliderValues[i] < m.minGood);
+  const recEl = document.getElementById('rec-list');
+  if (weak.length === 0) {
+    recEl.innerHTML = currentLang === 'ru'
+      ? '<li><b>Все 6 индикаторов в целевой норме!</b> Рекомендуется закрепить опыт сержантов-наставников и сохранить плановый шаг пульс-замеров.</li>'
+      : '<li><b>Барлық 6 көрсеткіш мақсатты нормада!</b> Сержант-тәлімгерлердің оң тәжірибесін бекітіп, жоспарлы пульс-өлшеу кестесін сақтау ұсынылады.</li>';
+  } else {
+    recEl.innerHTML = weak.map(w => `<li><b>${w.name}:</b> ${w.rec}</li>`).join('');
+  }
+}
+
+function renderAll() {
+  renderStaticText();
+  renderArch();
+  renderFlags();
+  renderCases();
+  renderIabk();
+}
+
+renderAll();
+</script>
+</body>
+</html>
